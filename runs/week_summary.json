@@ -98,5 +98,94 @@
    }
   },
   "truth_not_ready": 35
+ },
+ "claude": {
+  "n": 90,
+  "ready": 54,
+  "request_info": 34,
+  "pharmacist_review": 2,
+  "reasons": {
+   "icd_invalid": 5,
+   "missing_weight": 5,
+   "dob_conflict": 5,
+   "missing_prior_therapy": 12,
+   "missing_tb_screen": 6,
+   "missing_member_id": 7,
+   "missing_hbv_screen": 1,
+   "dx_not_on_label": 2,
+   "npi_not_found": 5,
+   "missing_dx_support": 1
+  },
+  "caught": 35,
+  "missed": 0,
+  "false_hold": 1,
+  "exact": 89,
+  "screens_missed": 0,
+  "by_site": {
+   "A": {
+    "request_info": 13,
+    "ready": 17
+   },
+   "B": {
+    "ready": 17,
+    "request_info": 12,
+    "pharmacist_review": 1
+   },
+   "C": {
+    "request_info": 9,
+    "ready": 20,
+    "pharmacist_review": 1
+   }
+  },
+  "by_drug": {
+   "infliximab": {
+    "request_info": 18,
+    "ready": 20,
+    "pharmacist_review": 1
+   },
+   "vedolizumab": {
+    "ready": 11,
+    "request_info": 6
+   },
+   "ivig": {
+    "ready": 17,
+    "request_info": 6,
+    "pharmacist_review": 1
+   },
+   "ocrelizumab": {
+    "request_info": 4,
+    "ready": 6
+   }
+  },
+  "by_day": {
+   "Mon": {
+    "request_info": 6,
+    "ready": 12
+   },
+   "Tue": {
+    "ready": 8,
+    "request_info": 10
+   },
+   "Wed": {
+    "request_info": 6,
+    "ready": 11,
+    "pharmacist_review": 1
+   },
+   "Thu": {
+    "request_info": 8,
+    "ready": 10
+   },
+   "Fri": {
+    "request_info": 4,
+    "ready": 13,
+    "pharmacist_review": 1
+   }
+  },
+  "truth_not_ready": 35,
+  "cost_usd": 4.47,
+  "cost_per_referral": 0.0497,
+  "latency_median_s": 6.0,
+  "latency_p90_s": 6.5,
+  "errors": 0
  }
 }

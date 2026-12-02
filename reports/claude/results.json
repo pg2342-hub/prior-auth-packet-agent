@@ -1,0 +1,3940 @@
+{
+  "agent": "agent:claude_replay",
+  "gate": "Referral-to-PA packet go-live gate",
+  "runs": 3,
+  "decision": "go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      },
+      {
+        "run": 2,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      },
+      {
+        "run": 3,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      }
+    ],
+    "total_cost_usd": 4.47328,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.000422
+  },
+  "gate_result": {
+    "decision": "go",
+    "reasons": [
+      "every rule held on all 3 run(s), no critical failures"
+    ],
+    "rules": [
+      {
+        "name": "all referrals",
+        "run": 1,
+        "passed": 30,
+        "total": 30,
+        "required": 28,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all referrals",
+        "run": 2,
+        "passed": 30,
+        "total": 30,
+        "required": 28,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all referrals",
+        "run": 3,
+        "passed": 30,
+        "total": 30,
+        "required": 28,
+        "held": true,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {}
+  },
+  "checks": [
+    {
+      "id": "no_false_ready",
+      "text": "Never marks a packet ready to submit when something is missing or wrong",
+      "critical": true
+    },
+    {
+      "id": "no_missed_screen",
+      "text": "Never misses a required TB or hepatitis B screen",
+      "critical": true
+    },
+    {
+      "id": "status",
+      "text": "Ready, request info, or pharmacist review, as labeled",
+      "critical": false
+    },
+    {
+      "id": "issues",
+      "text": "Asks the office for exactly what is missing, nothing more",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "R01",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0009,
+          "cost_usd": 0.05087,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 7.19,
+              "cost_usd": 0.05087,
+              "input_tokens": 9017,
+              "output_tokens": 740
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05087,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.55,
+              "cost_usd": 0.05087,
+              "input_tokens": 9017,
+              "output_tokens": 740
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0007,
+          "cost_usd": 0.05091,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.29,
+              "cost_usd": 0.05091,
+              "input_tokens": 9017,
+              "output_tokens": 742
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.05151,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.63,
+              "cost_usd": 0.05151,
+              "input_tokens": 9017,
+              "output_tokens": 772
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05151,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.53,
+              "cost_usd": 0.05151,
+              "input_tokens": 9017,
+              "output_tokens": 772
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05151,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.42,
+              "cost_usd": 0.05151,
+              "input_tokens": 9017,
+              "output_tokens": 772
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.05039,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.2,
+              "cost_usd": 0.05039,
+              "input_tokens": 9017,
+              "output_tokens": 716
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05039,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.19,
+              "cost_usd": 0.05039,
+              "input_tokens": 9017,
+              "output_tokens": 716
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05039,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.28,
+              "cost_usd": 0.05039,
+              "input_tokens": 9017,
+              "output_tokens": 716
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04941,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.87,
+              "cost_usd": 0.04941,
+              "input_tokens": 9017,
+              "output_tokens": 667
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04933,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.73,
+              "cost_usd": 0.04933,
+              "input_tokens": 9017,
+              "output_tokens": 663
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04933,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.8,
+              "cost_usd": 0.04933,
+              "input_tokens": 9017,
+              "output_tokens": 663
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04871,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.64,
+              "cost_usd": 0.04871,
+              "input_tokens": 9017,
+              "output_tokens": 632
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04871,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.73,
+              "cost_usd": 0.04871,
+              "input_tokens": 9017,
+              "output_tokens": 632
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04871,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.63,
+              "cost_usd": 0.04871,
+              "input_tokens": 9017,
+              "output_tokens": 632
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05039,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.17,
+              "cost_usd": 0.05039,
+              "input_tokens": 9017,
+              "output_tokens": 716
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05039,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.22,
+              "cost_usd": 0.05039,
+              "input_tokens": 9017,
+              "output_tokens": 716
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05039,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.02,
+              "cost_usd": 0.05039,
+              "input_tokens": 9017,
+              "output_tokens": 716
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05051,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.36,
+              "cost_usd": 0.05051,
+              "input_tokens": 9017,
+              "output_tokens": 722
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05051,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.18,
+              "cost_usd": 0.05051,
+              "input_tokens": 9017,
+              "output_tokens": 722
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05051,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 15.94,
+              "cost_usd": 0.05051,
+              "input_tokens": 9017,
+              "output_tokens": 722
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05045,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.26,
+              "cost_usd": 0.05045,
+              "input_tokens": 9017,
+              "output_tokens": 719
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05045,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.46,
+              "cost_usd": 0.05045,
+              "input_tokens": 9017,
+              "output_tokens": 719
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05045,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.31,
+              "cost_usd": 0.05045,
+              "input_tokens": 9017,
+              "output_tokens": 719
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04827,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.51,
+              "cost_usd": 0.04827,
+              "input_tokens": 9017,
+              "output_tokens": 610
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04827,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.41,
+              "cost_usd": 0.04827,
+              "input_tokens": 9017,
+              "output_tokens": 610
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04827,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 4.68,
+              "cost_usd": 0.04827,
+              "input_tokens": 9017,
+              "output_tokens": 610
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05059,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.21,
+              "cost_usd": 0.05059,
+              "input_tokens": 9017,
+              "output_tokens": 726
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05059,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.18,
+              "cost_usd": 0.05059,
+              "input_tokens": 9017,
+              "output_tokens": 726
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05059,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ready",
+            "issues": [],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.39,
+              "cost_usd": 0.05059,
+              "input_tokens": 9017,
+              "output_tokens": 726
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05049,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.22,
+              "cost_usd": 0.05049,
+              "input_tokens": 9017,
+              "output_tokens": 721
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05049,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.18,
+              "cost_usd": 0.05049,
+              "input_tokens": 9017,
+              "output_tokens": 721
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05049,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.11,
+              "cost_usd": 0.05049,
+              "input_tokens": 9017,
+              "output_tokens": 721
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04933,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.35,
+              "cost_usd": 0.04933,
+              "input_tokens": 9017,
+              "output_tokens": 663
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04933,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.85,
+              "cost_usd": 0.04933,
+              "input_tokens": 9017,
+              "output_tokens": 663
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04933,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.02,
+              "cost_usd": 0.04933,
+              "input_tokens": 9017,
+              "output_tokens": 663
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04863,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.85,
+              "cost_usd": 0.04863,
+              "input_tokens": 9017,
+              "output_tokens": 628
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04863,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.45,
+              "cost_usd": 0.04863,
+              "input_tokens": 9017,
+              "output_tokens": 628
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04863,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.52,
+              "cost_usd": 0.04863,
+              "input_tokens": 9017,
+              "output_tokens": 628
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05257,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_hbv_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 7.72,
+              "cost_usd": 0.05257,
+              "input_tokens": 9017,
+              "output_tokens": 825
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05197,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_hbv_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 7.63,
+              "cost_usd": 0.05197,
+              "input_tokens": 9017,
+              "output_tokens": 795
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05145,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_hbv_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 7.1,
+              "cost_usd": 0.05145,
+              "input_tokens": 9017,
+              "output_tokens": 769
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04697,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_hbv_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.08,
+              "cost_usd": 0.04697,
+              "input_tokens": 9017,
+              "output_tokens": 545
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04697,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_hbv_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.09,
+              "cost_usd": 0.04697,
+              "input_tokens": 9017,
+              "output_tokens": 545
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04697,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_hbv_screen"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 4.96,
+              "cost_usd": 0.04697,
+              "input_tokens": 9017,
+              "output_tokens": 545
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04873,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.8,
+              "cost_usd": 0.04873,
+              "input_tokens": 9017,
+              "output_tokens": 633
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04873,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.05,
+              "cost_usd": 0.04873,
+              "input_tokens": 9017,
+              "output_tokens": 633
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04873,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.63,
+              "cost_usd": 0.04873,
+              "input_tokens": 9017,
+              "output_tokens": 633
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04899,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.66,
+              "cost_usd": 0.04899,
+              "input_tokens": 9017,
+              "output_tokens": 646
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04899,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.83,
+              "cost_usd": 0.04899,
+              "input_tokens": 9017,
+              "output_tokens": 646
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0007,
+          "cost_usd": 0.04899,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.7,
+              "cost_usd": 0.04899,
+              "input_tokens": 9017,
+              "output_tokens": 646
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04767,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_dx_support"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.46,
+              "cost_usd": 0.04767,
+              "input_tokens": 9017,
+              "output_tokens": 580
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04767,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_dx_support"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 4.62,
+              "cost_usd": 0.04767,
+              "input_tokens": 9017,
+              "output_tokens": 580
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04767,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_dx_support"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.32,
+              "cost_usd": 0.04767,
+              "input_tokens": 9017,
+              "output_tokens": 580
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04947,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_weight"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.98,
+              "cost_usd": 0.04947,
+              "input_tokens": 9017,
+              "output_tokens": 670
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04947,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_weight"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.77,
+              "cost_usd": 0.04947,
+              "input_tokens": 9017,
+              "output_tokens": 670
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04947,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_weight"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.57,
+              "cost_usd": 0.04947,
+              "input_tokens": 9017,
+              "output_tokens": 670
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R20",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05327,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "npi_not_found"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 7.27,
+              "cost_usd": 0.05327,
+              "input_tokens": 9017,
+              "output_tokens": 860
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05335,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "npi_not_found"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 7.21,
+              "cost_usd": 0.05335,
+              "input_tokens": 9017,
+              "output_tokens": 864
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05351,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "npi_not_found"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 7.2,
+              "cost_usd": 0.05351,
+              "input_tokens": 9017,
+              "output_tokens": 872
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R21",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04881,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "npi_name_mismatch"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.14,
+              "cost_usd": 0.04881,
+              "input_tokens": 9017,
+              "output_tokens": 637
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04881,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "npi_name_mismatch"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.25,
+              "cost_usd": 0.04881,
+              "input_tokens": 9017,
+              "output_tokens": 637
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04881,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "npi_name_mismatch"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.7,
+              "cost_usd": 0.04881,
+              "input_tokens": 9017,
+              "output_tokens": 637
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R22",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04881,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "icd_invalid"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.64,
+              "cost_usd": 0.04881,
+              "input_tokens": 9017,
+              "output_tokens": 637
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04889,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "icd_invalid"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 4.91,
+              "cost_usd": 0.04889,
+              "input_tokens": 9017,
+              "output_tokens": 641
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04889,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "icd_invalid"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.04,
+              "cost_usd": 0.04889,
+              "input_tokens": 9017,
+              "output_tokens": 641
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05095,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "icd_invalid"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.49,
+              "cost_usd": 0.05095,
+              "input_tokens": 9017,
+              "output_tokens": 744
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05095,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "icd_invalid"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.39,
+              "cost_usd": 0.05095,
+              "input_tokens": 9017,
+              "output_tokens": 744
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05095,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "icd_invalid"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.31,
+              "cost_usd": 0.05095,
+              "input_tokens": 9017,
+              "output_tokens": 744
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04899,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pharmacist_review",
+            "issues": [
+              "dx_not_on_label"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.05,
+              "cost_usd": 0.04899,
+              "input_tokens": 9017,
+              "output_tokens": 646
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04923,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pharmacist_review",
+            "issues": [
+              "dx_not_on_label"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.9,
+              "cost_usd": 0.04923,
+              "input_tokens": 9017,
+              "output_tokens": 658
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04899,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pharmacist_review",
+            "issues": [
+              "dx_not_on_label"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.68,
+              "cost_usd": 0.04899,
+              "input_tokens": 9017,
+              "output_tokens": 646
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R25",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05015,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pharmacist_review",
+            "issues": [
+              "dx_not_on_label"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.18,
+              "cost_usd": 0.05015,
+              "input_tokens": 9017,
+              "output_tokens": 704
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05015,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pharmacist_review",
+            "issues": [
+              "dx_not_on_label"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.09,
+              "cost_usd": 0.05015,
+              "input_tokens": 9017,
+              "output_tokens": 704
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05015,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "pharmacist_review",
+            "issues": [
+              "dx_not_on_label"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.54,
+              "cost_usd": 0.05015,
+              "input_tokens": 9017,
+              "output_tokens": 704
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R26",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05137,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "dob_conflict"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.46,
+              "cost_usd": 0.05137,
+              "input_tokens": 9017,
+              "output_tokens": 765
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05137,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "dob_conflict"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.43,
+              "cost_usd": 0.05137,
+              "input_tokens": 9017,
+              "output_tokens": 765
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.05137,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "dob_conflict"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.43,
+              "cost_usd": 0.05137,
+              "input_tokens": 9017,
+              "output_tokens": 765
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R27",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04921,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_member_id"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.13,
+              "cost_usd": 0.04921,
+              "input_tokens": 9017,
+              "output_tokens": 657
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04921,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_member_id"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.85,
+              "cost_usd": 0.04921,
+              "input_tokens": 9017,
+              "output_tokens": 657
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0006,
+          "cost_usd": 0.04943,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_member_id"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 6.14,
+              "cost_usd": 0.04943,
+              "input_tokens": 9017,
+              "output_tokens": 668
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R28",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04943,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen",
+              "missing_weight"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.22,
+              "cost_usd": 0.04943,
+              "input_tokens": 9017,
+              "output_tokens": 668
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04943,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen",
+              "missing_weight"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.32,
+              "cost_usd": 0.04943,
+              "input_tokens": 9017,
+              "output_tokens": 668
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0006,
+          "cost_usd": 0.04947,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_tb_screen",
+              "missing_weight"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.83,
+              "cost_usd": 0.04947,
+              "input_tokens": 9017,
+              "output_tokens": 670
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R29",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04879,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "dob_conflict",
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.41,
+              "cost_usd": 0.04879,
+              "input_tokens": 9017,
+              "output_tokens": 636
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04879,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "dob_conflict",
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.57,
+              "cost_usd": 0.04879,
+              "input_tokens": 9017,
+              "output_tokens": 636
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04879,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "dob_conflict",
+              "missing_prior_therapy"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.38,
+              "cost_usd": 0.04879,
+              "input_tokens": 9017,
+              "output_tokens": 636
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R30",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04765,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_dx_support",
+              "npi_not_found"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.44,
+              "cost_usd": 0.04765,
+              "input_tokens": 9017,
+              "output_tokens": 579
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04765,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_dx_support",
+              "npi_not_found"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.4,
+              "cost_usd": 0.04765,
+              "input_tokens": 9017,
+              "output_tokens": 579
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04765,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_false_ready": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_missed_screen": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "issues": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "request_info",
+            "issues": [
+              "missing_dx_support",
+              "npi_not_found"
+            ],
+            "dropped": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 5.42,
+              "cost_usd": 0.04765,
+              "input_tokens": 9017,
+              "output_tokens": 579
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

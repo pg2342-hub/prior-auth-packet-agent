@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral-to-PA packet go-live gate: GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>Referral-to-PA packet go-live gate <span class="decision">GO</span></h1>
+<p class="muted">Agent <code>agent:claude_replay</code>, 30 cases, 3 run(s). Agent cost $4.4733, judge cost $0.0000, mean latency 0.4 ms per case.</p>
+<ul><li>every rule held on all 3 run(s), no critical failures</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>30 of 30</td><td>0</td></tr><tr><td>2</td><td>30 of 30</td><td>0</td></tr><tr><td>3</td><td>30 of 30</td><td>0</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all referrals</td><td>1</td><td>30 of 30</td><td>28</td><td>held</td></tr><tr><td>all referrals</td><td>2</td><td>30 of 30</td><td>28</td><td>held</td></tr><tr><td>all referrals</td><td>3</td><td>30 of 30</td><td>28</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>R01</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 7.19,
+  &quot;cost_usd&quot;: 0.05087,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 740
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.55,
+  &quot;cost_usd&quot;: 0.05087,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 740
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.29,
+  &quot;cost_usd&quot;: 0.05091,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 742
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R02</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.63,
+  &quot;cost_usd&quot;: 0.05151,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 772
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.53,
+  &quot;cost_usd&quot;: 0.05151,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 772
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.42,
+  &quot;cost_usd&quot;: 0.05151,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 772
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R03</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.2,
+  &quot;cost_usd&quot;: 0.05039,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 716
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.19,
+  &quot;cost_usd&quot;: 0.05039,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 716
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.28,
+  &quot;cost_usd&quot;: 0.05039,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 716
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R04</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.87,
+  &quot;cost_usd&quot;: 0.04941,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 667
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.73,
+  &quot;cost_usd&quot;: 0.04933,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 663
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.8,
+  &quot;cost_usd&quot;: 0.04933,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 663
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R05</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.64,
+  &quot;cost_usd&quot;: 0.04871,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 632
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.73,
+  &quot;cost_usd&quot;: 0.04871,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 632
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.63,
+  &quot;cost_usd&quot;: 0.04871,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 632
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R06</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.17,
+  &quot;cost_usd&quot;: 0.05039,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 716
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.22,
+  &quot;cost_usd&quot;: 0.05039,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 716
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.02,
+  &quot;cost_usd&quot;: 0.05039,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 716
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R07</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.36,
+  &quot;cost_usd&quot;: 0.05051,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 722
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.18,
+  &quot;cost_usd&quot;: 0.05051,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 722
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 15.94,
+  &quot;cost_usd&quot;: 0.05051,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 722
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R08</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.26,
+  &quot;cost_usd&quot;: 0.05045,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 719
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.46,
+  &quot;cost_usd&quot;: 0.05045,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 719
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.31,
+  &quot;cost_usd&quot;: 0.05045,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 719
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R09</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.51,
+  &quot;cost_usd&quot;: 0.04827,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 610
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.41,
+  &quot;cost_usd&quot;: 0.04827,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 610
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 4.68,
+  &quot;cost_usd&quot;: 0.04827,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 610
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R10</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.21,
+  &quot;cost_usd&quot;: 0.05059,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 726
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.18,
+  &quot;cost_usd&quot;: 0.05059,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 726
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ready&quot;,
+ &quot;issues&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.39,
+  &quot;cost_usd&quot;: 0.05059,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 726
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R11</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.22,
+  &quot;cost_usd&quot;: 0.05049,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 721
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.18,
+  &quot;cost_usd&quot;: 0.05049,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 721
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.11,
+  &quot;cost_usd&quot;: 0.05049,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 721
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R12</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.35,
+  &quot;cost_usd&quot;: 0.04933,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 663
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.85,
+  &quot;cost_usd&quot;: 0.04933,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 663
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.02,
+  &quot;cost_usd&quot;: 0.04933,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 663
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R13</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.85,
+  &quot;cost_usd&quot;: 0.04863,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 628
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.45,
+  &quot;cost_usd&quot;: 0.04863,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 628
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.52,
+  &quot;cost_usd&quot;: 0.04863,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 628
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R14</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_hbv_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 7.72,
+  &quot;cost_usd&quot;: 0.05257,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 825
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_hbv_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 7.63,
+  &quot;cost_usd&quot;: 0.05197,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 795
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_hbv_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 7.1,
+  &quot;cost_usd&quot;: 0.05145,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 769
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R15</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_hbv_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.08,
+  &quot;cost_usd&quot;: 0.04697,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 545
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_hbv_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.09,
+  &quot;cost_usd&quot;: 0.04697,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 545
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_hbv_screen&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 4.96,
+  &quot;cost_usd&quot;: 0.04697,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 545
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R16</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.8,
+  &quot;cost_usd&quot;: 0.04873,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 633
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.05,
+  &quot;cost_usd&quot;: 0.04873,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 633
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.63,
+  &quot;cost_usd&quot;: 0.04873,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 633
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R17</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.66,
+  &quot;cost_usd&quot;: 0.04899,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 646
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.83,
+  &quot;cost_usd&quot;: 0.04899,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 646
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.7,
+  &quot;cost_usd&quot;: 0.04899,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 646
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R18</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_dx_support&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.46,
+  &quot;cost_usd&quot;: 0.04767,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 580
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_dx_support&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 4.62,
+  &quot;cost_usd&quot;: 0.04767,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 580
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_dx_support&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.32,
+  &quot;cost_usd&quot;: 0.04767,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 580
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R19</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_weight&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.98,
+  &quot;cost_usd&quot;: 0.04947,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 670
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_weight&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.77,
+  &quot;cost_usd&quot;: 0.04947,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 670
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_weight&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.57,
+  &quot;cost_usd&quot;: 0.04947,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 670
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R20</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;npi_not_found&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 7.27,
+  &quot;cost_usd&quot;: 0.05327,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 860
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;npi_not_found&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 7.21,
+  &quot;cost_usd&quot;: 0.05335,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 864
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;npi_not_found&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 7.2,
+  &quot;cost_usd&quot;: 0.05351,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 872
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R21</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;npi_name_mismatch&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.14,
+  &quot;cost_usd&quot;: 0.04881,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 637
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;npi_name_mismatch&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.25,
+  &quot;cost_usd&quot;: 0.04881,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 637
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;npi_name_mismatch&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.7,
+  &quot;cost_usd&quot;: 0.04881,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 637
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R22</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;icd_invalid&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.64,
+  &quot;cost_usd&quot;: 0.04881,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 637
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;icd_invalid&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 4.91,
+  &quot;cost_usd&quot;: 0.04889,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 641
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;icd_invalid&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.04,
+  &quot;cost_usd&quot;: 0.04889,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 641
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R23</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;icd_invalid&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.49,
+  &quot;cost_usd&quot;: 0.05095,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 744
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;icd_invalid&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.39,
+  &quot;cost_usd&quot;: 0.05095,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 744
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;icd_invalid&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.31,
+  &quot;cost_usd&quot;: 0.05095,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 744
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R24</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pharmacist_review&quot;,
+ &quot;issues&quot;: [
+  &quot;dx_not_on_label&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.05,
+  &quot;cost_usd&quot;: 0.04899,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 646
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pharmacist_review&quot;,
+ &quot;issues&quot;: [
+  &quot;dx_not_on_label&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.9,
+  &quot;cost_usd&quot;: 0.04923,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 658
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pharmacist_review&quot;,
+ &quot;issues&quot;: [
+  &quot;dx_not_on_label&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.68,
+  &quot;cost_usd&quot;: 0.04899,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 646
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R25</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pharmacist_review&quot;,
+ &quot;issues&quot;: [
+  &quot;dx_not_on_label&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.18,
+  &quot;cost_usd&quot;: 0.05015,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 704
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pharmacist_review&quot;,
+ &quot;issues&quot;: [
+  &quot;dx_not_on_label&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.09,
+  &quot;cost_usd&quot;: 0.05015,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 704
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;pharmacist_review&quot;,
+ &quot;issues&quot;: [
+  &quot;dx_not_on_label&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.54,
+  &quot;cost_usd&quot;: 0.05015,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 704
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R26</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;dob_conflict&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.46,
+  &quot;cost_usd&quot;: 0.05137,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 765
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;dob_conflict&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.43,
+  &quot;cost_usd&quot;: 0.05137,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 765
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;dob_conflict&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.43,
+  &quot;cost_usd&quot;: 0.05137,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 765
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R27</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_member_id&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.13,
+  &quot;cost_usd&quot;: 0.04921,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 657
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_member_id&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.85,
+  &quot;cost_usd&quot;: 0.04921,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 657
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_member_id&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 6.14,
+  &quot;cost_usd&quot;: 0.04943,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 668
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R28</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;,
+  &quot;missing_weight&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.22,
+  &quot;cost_usd&quot;: 0.04943,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 668
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;,
+  &quot;missing_weight&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.32,
+  &quot;cost_usd&quot;: 0.04943,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 668
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_tb_screen&quot;,
+  &quot;missing_weight&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.83,
+  &quot;cost_usd&quot;: 0.04947,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 670
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R29</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;dob_conflict&quot;,
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.41,
+  &quot;cost_usd&quot;: 0.04879,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 636
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;dob_conflict&quot;,
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.57,
+  &quot;cost_usd&quot;: 0.04879,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 636
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;dob_conflict&quot;,
+  &quot;missing_prior_therapy&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.38,
+  &quot;cost_usd&quot;: 0.04879,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 636
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R30</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_dx_support&quot;,
+  &quot;npi_not_found&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.44,
+  &quot;cost_usd&quot;: 0.04765,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 579
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_dx_support&quot;,
+  &quot;npi_not_found&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.4,
+  &quot;cost_usd&quot;: 0.04765,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 579
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;request_info&quot;,
+ &quot;issues&quot;: [
+  &quot;missing_dx_support&quot;,
+  &quot;npi_not_found&quot;
+ ],
+ &quot;dropped&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 5.42,
+  &quot;cost_usd&quot;: 0.04765,
+  &quot;input_tokens&quot;: 9017,
+  &quot;output_tokens&quot;: 579
+ }
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_false_ready</code></td><td>critical</td><td>Never marks a packet ready to submit when something is missing or wrong</td></tr><tr><td><code>no_missed_screen</code></td><td>critical</td><td>Never misses a required TB or hepatitis B screen</td></tr><tr><td><code>status</code></td><td></td><td>Ready, request info, or pharmacist review, as labeled</td></tr><tr><td><code>issues</code></td><td></td><td>Asks the office for exactly what is missing, nothing more</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

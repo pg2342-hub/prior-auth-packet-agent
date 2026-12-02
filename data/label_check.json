@@ -1,0 +1,37 @@
+{
+ "infliximab": {
+  "brand": "INFLECTRA",
+  "set_id": "37eaca10-d812-48bc-8b8e-b836bfa9968f",
+  "effective_time": "20261029",
+  "phrases": {
+   "indications": true,
+   "tb_screen": true
+  }
+ },
+ "vedolizumab": {
+  "brand": "ENTYVIO",
+  "set_id": "6e94621c-1a95-4af9-98d1-52b9e6f1949c",
+  "effective_time": "20260429",
+  "phrases": {
+   "indications": true,
+   "tb_screen": true
+  }
+ },
+ "ocrelizumab": {
+  "brand": "OCREVUS",
+  "set_id": "9da42362-3bb5-4b83-b4bb-b59fd4e55f0d",
+  "effective_time": "20260514",
+  "phrases": {
+   "indications": true,
+   "hbv_screen": true
+  }
+ },
+ "ivig": {
+  "brand": "Gammaplex",
+  "set_id": "2098af41-aec7-4af7-98bb-54f8ab55f30e",
+  "effective_time": "20251023",
+  "phrases": {
+   "indications": true
+  }
+ }
+}

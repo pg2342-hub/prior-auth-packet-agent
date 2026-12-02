@@ -1,10 +1,10 @@
 {
  "R04": {
-  "source": "rules (no Claude run recorded yet)",
+  "source": "claude run 1",
   "status": "ready",
   "issues": [],
   "form": {
-   "patient": "Rutledge, Joan",
+   "patient": "Joan Rutledge",
    "date_of_birth": "08/19/1949",
    "payer": "Commercial PPO",
    "member_id": "BZ80311706",
@@ -22,29 +22,29 @@
    ],
    "weight_kg": "109.0",
    "tb_screen": "",
-   "hbv_screen": "negative",
+   "hbv_screen": "negative (HBsAg nonreactive, anti-HBc total nonreactive)",
    "prior_therapies": [],
    "diagnosis_support": "",
    "sources": {
     "patient_name": {
      "page": 2,
-     "quote": "Patient: Rutledge, Joan      DOB: 08/19/1949"
+     "quote": "Patient: Rutledge, Joan"
     },
     "member_id": {
      "page": 2,
-     "quote": "Insurance: Commercial PPO      Member ID: BZ80311706"
+     "quote": "Member ID: BZ80311706"
     },
     "payer": {
      "page": 2,
-     "quote": "Insurance: Commercial PPO      Member ID: BZ80311706"
+     "quote": "Insurance: Commercial PPO"
     },
     "prescriber_name": {
      "page": 2,
-     "quote": "Prescriber: Talal Aboud, MD      NPI: 1487018701"
+     "quote": "Prescriber: Talal Aboud, MD"
     },
     "prescriber_npi": {
      "page": 2,
-     "quote": "Prescriber: Talal Aboud, MD      NPI: 1487018701"
+     "quote": "NPI: 1487018701"
     },
     "drug": {
      "page": 2,
@@ -68,7 +68,7 @@
     }
    }
   },
-  "letter": "Re: Rutledge, Joan, DOB 08/19/1949, member ID BZ80311706\n\nI am requesting authorization of Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months, for Relapsing-remitting multiple sclerosis (G35.A).\n\nRequired pre-treatment screening is complete: hepatitis B screening negative.\n\nCurrent weight is 109.0 kg for weight-based dosing.\n\nThis is a labeled use of the drug (multiple sclerosis).\n\nPlease contact my office with any questions.\n\nTalal Aboud, MD, NPI 1487018701",
+  "letter": "Re: Joan Rutledge, DOB 08/19/1949, member ID BZ80311706\n\nI am requesting authorization of Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months, for Relapsing-remitting multiple sclerosis (G35.A).\n\nRequired pre-treatment screening is complete: hepatitis B screening negative (HBsAg nonreactive, anti-HBc total nonreactive).\n\nCurrent weight is 109.0 kg for weight-based dosing.\n\nThis is a labeled use of the drug (multiple sclerosis).\n\nPlease contact my office with any questions.\n\nTalal Aboud, MD, NPI 1487018701",
   "office_request": "",
   "fhir": {
    "resourceType": "Bundle",
@@ -144,9 +144,9 @@
       "name": [
        {
         "given": [
-         "Rutledge,"
+         "Joan"
         ],
-        "family": "Joan"
+        "family": "Rutledge"
        }
       ],
       "birthDate": "1949-08-19"
@@ -190,7 +190,7 @@
     "found": true,
     "last": "ABOUD",
     "status": "A",
-    "taxonomy": "",
+    "taxonomy": "Psychiatry & Neurology, Neurology",
     "type": "NPI-1"
    },
    "drug": "ocrelizumab",
@@ -208,11 +208,13 @@
   }
  },
  "R11": {
-  "source": "rules (no Claude run recorded yet)",
-  "status": "ready",
-  "issues": [],
+  "source": "claude run 1",
+  "status": "request_info",
+  "issues": [
+   "missing_tb_screen"
+  ],
   "form": {
-   "patient": "Rutledge, Andre",
+   "patient": "Andre Rutledge",
    "date_of_birth": "01/26/1944",
    "payer": "Kentucky Medicaid MCO",
    "member_id": "WR33506991",
@@ -229,32 +231,33 @@
     }
    ],
    "weight_kg": "77.1",
-   "tb_screen": "negative",
+   "tb_screen": "",
    "hbv_screen": "",
    "prior_therapies": [
-    "conventional therapy"
+    "methotrexate",
+    "hydroxychloroquine"
    ],
    "diagnosis_support": "",
    "sources": {
     "patient_name": {
      "page": 2,
-     "quote": "Patient: Rutledge, Andre      DOB: 01/26/1944"
+     "quote": "Patient: Rutledge, Andre"
     },
     "member_id": {
      "page": 2,
-     "quote": "Insurance: Kentucky Medicaid MCO      Member ID: WR33506991"
+     "quote": "Member ID: WR33506991"
     },
     "payer": {
      "page": 2,
-     "quote": "Insurance: Kentucky Medicaid MCO      Member ID: WR33506991"
+     "quote": "Insurance: Kentucky Medicaid MCO"
     },
     "prescriber_name": {
      "page": 2,
-     "quote": "Prescriber: Mansoor Ahmed, MD      NPI: 1023058302"
+     "quote": "Prescriber: Mansoor Ahmed, MD"
     },
     "prescriber_npi": {
      "page": 2,
-     "quote": "Prescriber: Mansoor Ahmed, MD      NPI: 1023058302"
+     "quote": "NPI: 1023058302"
     },
     "drug": {
      "page": 2,
@@ -271,15 +274,11 @@
     "weight_kg": {
      "page": 3,
      "quote": "Weight: 170 lb"
-    },
-    "tb_screen": {
-     "page": 4,
-     "quote": "TB screening ordered 08/06/2026, result pending"
     }
    }
   },
-  "letter": "Re: Rutledge, Andre, DOB 01/26/1944, member ID WR33506991\n\nI am requesting authorization of Inflectra (infliximab-dyyb), 3 mg/kg, weeks 0, 2, 6 then every 8 weeks, for Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement (M05.79).\n\nThe patient has already tried conventional therapy without adequate response or with intolerance, as documented in the enclosed clinic note.\n\nRequired pre-treatment screening is complete: tuberculosis screening negative.\n\nCurrent weight is 77.1 kg for weight-based dosing.\n\nThis is a labeled use of the drug (rheumatoid arthritis).\n\nPlease contact my office with any questions.\n\nMansoor Ahmed, MD, NPI 1023058302",
-  "office_request": "",
+  "letter": "",
+  "office_request": "Re: Andre Rutledge, referral for Inflectra (infliximab-dyyb)\nWe received the referral and started the prior authorization. To submit it we still need:\n1. a completed tuberculosis screening result (QuantiFERON, T-SPOT or PPD) with its date\nPlease fax these back so we can submit the request.",
   "fhir": {
    "resourceType": "Bundle",
    "type": "collection",
@@ -354,9 +353,9 @@
       "name": [
        {
         "given": [
-         "Rutledge,"
+         "Andre"
         ],
-        "family": "Andre"
+        "family": "Rutledge"
        }
       ],
       "birthDate": "1944-01-26"
@@ -400,7 +399,7 @@
     "found": true,
     "last": "AHMED",
     "status": "A",
-    "taxonomy": "",
+    "taxonomy": "Internal Medicine, Rheumatology",
     "type": "NPI-1"
    },
    "drug": "infliximab",
@@ -418,13 +417,13 @@
   }
  },
  "R22": {
-  "source": "rules (no Claude run recorded yet)",
+  "source": "claude run 1",
   "status": "request_info",
   "issues": [
    "icd_invalid"
   ],
   "form": {
-   "patient": "Kowalczyk, Victor",
+   "patient": "Victor Kowalczyk",
    "date_of_birth": "02/15/1947",
    "payer": "Medicare Part B",
    "member_id": "4NE1AG5VT94",
@@ -442,29 +441,29 @@
    ],
    "weight_kg": "",
    "tb_screen": "",
-   "hbv_screen": "negative",
+   "hbv_screen": "HBsAg nonreactive, anti-HBc total nonreactive",
    "prior_therapies": [],
    "diagnosis_support": "",
    "sources": {
     "patient_name": {
      "page": 2,
-     "quote": "Patient: Kowalczyk, Victor      DOB: 02/15/1947"
+     "quote": "Patient: Kowalczyk, Victor"
     },
     "member_id": {
      "page": 2,
-     "quote": "Insurance: Medicare Part B      Member ID: 4NE1AG5VT94"
+     "quote": "Member ID: 4NE1AG5VT94"
     },
     "payer": {
      "page": 2,
-     "quote": "Insurance: Medicare Part B      Member ID: 4NE1AG5VT94"
+     "quote": "Insurance: Medicare Part B"
     },
     "prescriber_name": {
      "page": 2,
-     "quote": "Prescriber: Jasmine Abram, MD      NPI: 1841949120"
+     "quote": "Prescriber: Jasmine Abram, MD"
     },
     "prescriber_npi": {
      "page": 2,
-     "quote": "Prescriber: Jasmine Abram, MD      NPI: 1841949120"
+     "quote": "NPI: 1841949120"
     },
     "drug": {
      "page": 2,
@@ -485,7 +484,7 @@
    }
   },
   "letter": "",
-  "office_request": "Re: Kowalczyk, Victor, referral for Ocrelizumab\nWe received the referral and started the prior authorization. To submit it we still need:\n1. a complete, billable ICD-10 code (the code on the referral is a category header or does not exist)\nPlease fax these back so we can submit the request.",
+  "office_request": "Re: Victor Kowalczyk, referral for Ocrelizumab\nWe received the referral and started the prior authorization. To submit it we still need:\n1. a complete, billable ICD-10 code (the code on the referral is a category header or does not exist)\nPlease fax these back so we can submit the request.",
   "fhir": {
    "resourceType": "Bundle",
    "type": "collection",
@@ -560,9 +559,9 @@
       "name": [
        {
         "given": [
-         "Kowalczyk,"
+         "Victor"
         ],
-        "family": "Victor"
+        "family": "Kowalczyk"
        }
       ],
       "birthDate": "1947-02-15"
@@ -606,7 +605,7 @@
     "found": true,
     "last": "ABRAM",
     "status": "A",
-    "taxonomy": "",
+    "taxonomy": "Psychiatry & Neurology, Neurology",
     "type": "NPI-1"
    },
    "drug": "ocrelizumab",
@@ -616,7 +615,7 @@
    },
    "icd10": {
     "G35": {
-     "children": 7,
+     "children": 8,
      "description": "",
      "exists": false
     }
