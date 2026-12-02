@@ -40,11 +40,19 @@ def record(rows: list[dict], path: Path, client) -> None:
                   "frequency", "icd10", "weight_kg", "tb_screen", "hbv_screen", "prior_therapies", "dx_support")}
         return {"id": r["id"], "fields": empty, "usage": {"cost_usd": 0, "latency_s": 0}, "error": err}
 
+    probe = one(rows[0])  # fail fast: one call first, so a setup error costs one request, not hundreds
+    if "error" in probe:
+        sys.exit(f"First read failed, stopping before the rest: {probe['error']}")
     with ThreadPoolExecutor(max_workers=6) as pool:
-        res = list(pool.map(one, rows))
+        res = [probe] + list(pool.map(one, rows[1:]))
     path.write_text("".join(json.dumps(x) + "\n" for x in res), encoding="utf-8")
     cost = sum(x["usage"]["cost_usd"] for x in res)
-    print(f"{path.name}: {len(res)} referrals, ${cost:.3f}, errors {sum('error' in x for x in res)}")
+    errs = [x for x in res if "error" in x]
+    print(f"{path.name}: {len(res)} referrals, ${cost:.3f}, errors {len(errs)}")
+    for x in errs[:5]:
+        print(f"  {x['id']}: {x['error'][:300]}")
+    if len(errs) > len(res) // 10:
+        sys.exit(f"Too many failed reads in {path.name}; not grading a broken run")
 
 
 if __name__ == "__main__":
