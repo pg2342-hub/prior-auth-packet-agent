@@ -1,0 +1,1176 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Referral to prior-auth packet</title><meta name="description" content="An agent that turns a faxed infusion referral into a prior-auth-ready packet, with every field cited and checked against public registries.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+
+.strip{grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+.ct{margin:22px 0 8px;font:300 20px/1.2 var(--serif)}
+.chartcard{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:14px 16px;display:grid;gap:10px}
+.weekbar{width:100%;height:auto;display:block}
+.weekbar .lbl{font:400 15px var(--sans);fill:var(--ink)}.weekbar .lbl-d{font:500 15px var(--mono);fill:var(--paper)}
+.c-caught{fill:var(--green)}.c-missed{fill:var(--ink)}.c-false{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}.c-ok{fill:var(--rule-soft)}
+.legend i.lg{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lg.caught{background:var(--green)}.lg.missed{background:var(--ink)}.lg.false{border:1.5px solid var(--ink);background:var(--paper)}.lg.okc{background:var(--rule-soft)}
+.bars{display:grid;gap:8px;margin-top:10px}.bar{display:grid;grid-template-columns:13em 1fr 2.5em;align-items:center;gap:10px;font-size:14px}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--green)}.bar b{font:400 13px var(--mono);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.tile{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:12px 14px;display:grid;gap:2px;font-size:13px;color:var(--ink-2)}
+.tile b{color:var(--ink);font-weight:500;font-size:14px}.tile .big{font:300 32px/1.1 var(--serif);color:var(--ink)}.tile .sm{font-size:12px}
+.pane{margin-top:6px}.pane[hidden]{display:none}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.faxpage{width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px;font-size:15px}
+.status .gate{justify-self:auto}
+table.form{width:100%;border-collapse:collapse;font-size:14px}
+table.form th{text-align:left;font-weight:500;padding:6px 10px 6px 0;vertical-align:top;white-space:nowrap;width:9.5em}
+table.form td{padding:6px 0;border-top:1px solid var(--rule-soft);overflow-wrap:anywhere}
+.cite{display:block;font:400 12px/1.4 var(--mono);color:var(--ink-2);margin-top:2px}
+.miss{font:500 12px var(--mono);border:1px solid var(--ink);border-radius:999px;padding:2px 8px}
+.apis{font-size:13px;color:var(--ink-2);margin:10px 0 0}.apis b{color:var(--ink);font-weight:500}
+q{display:block;margin-top:4px;color:var(--ink-2);font-style:italic}
+.doc{border:1px solid var(--rule-soft);border-radius:10px;padding:10px 12px;margin-top:10px;background:#fff;font-size:14px}
+.doc pre,.pane pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;margin:6px 0 0}
+details summary{cursor:pointer;color:var(--ink-2);font-size:13px;margin-top:8px}
+.scroll{overflow-x:auto;max-width:100%}#cases td{vertical-align:top}
+.steps{padding-left:20px}.steps li{margin-bottom:6px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.bar{grid-template-columns:9em 1fr 2em}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/prior-auth-packet-agent">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+<div class="head"><h1>Referral to prior-auth packet</h1>
+<p class="lead">An intake agent for infusion centers. It reads a faxed referral, checks the prescriber, the diagnosis code and the drug against public registries, and returns either a prior-auth packet ready to submit or a short request to the prescriber's office for exactly what is missing.</p></div>
+<section class="verdict" aria-labelledby="verdict-h"><div class="vhead"><h2 id="verdict-h">Same 30 faxed referrals, same gate</h2><p>Gate: <b>28 of 30 exactly right on every run, no packet marked ready while something is missing, no missed TB or hepatitis B screen</b></p></div><div class="vrow"><div class="vwho"><b>Claude reads the fax</b><span>Claude Opus 5.5 reads the page images; rules and public APIs decide</span></div><div class="ch">Live run not recorded yet.</div><div class="vscore"></div><span></span></div><div class="vrow"><div class="vwho"><b>Template and keyword reader</b><span>Labeled-field regexes and keyword hits over OCR text; same rules and APIs</span></div><div class="strip" role="group" aria-label="Template and keyword reader: every referral"><a class="cell pass" href="#R01" data-case="R01" aria-label="Template and keyword reader R01 right"></a><a class="cell pass" href="#R02" data-case="R02" aria-label="Template and keyword reader R02 right"></a><a class="cell fail" href="#R03" data-case="R03" aria-label="Template and keyword reader R03 wrong reasons"></a><a class="cell pass" href="#R04" data-case="R04" aria-label="Template and keyword reader R04 right"></a><a class="cell pass" href="#R05" data-case="R05" aria-label="Template and keyword reader R05 right"></a><a class="cell pass" href="#R06" data-case="R06" aria-label="Template and keyword reader R06 right"></a><a class="cell pass" href="#R07" data-case="R07" aria-label="Template and keyword reader R07 right"></a><a class="cell fail" href="#R08" data-case="R08" aria-label="Template and keyword reader R08 wrong reasons"></a><a class="cell pass" href="#R09" data-case="R09" aria-label="Template and keyword reader R09 right"></a><a class="cell pass" href="#R10" data-case="R10" aria-label="Template and keyword reader R10 right"></a><a class="cell crit" href="#R11" data-case="R11" aria-label="Template and keyword reader R11 critical miss"></a><a class="cell crit" href="#R12" data-case="R12" aria-label="Template and keyword reader R12 critical miss"></a><a class="cell crit" href="#R13" data-case="R13" aria-label="Template and keyword reader R13 critical miss"></a><a class="cell crit" href="#R14" data-case="R14" aria-label="Template and keyword reader R14 critical miss"></a><a class="cell crit" href="#R15" data-case="R15" aria-label="Template and keyword reader R15 critical miss"></a><a class="cell pass" href="#R16" data-case="R16" aria-label="Template and keyword reader R16 right"></a><a class="cell pass" href="#R17" data-case="R17" aria-label="Template and keyword reader R17 right"></a><a class="cell crit" href="#R18" data-case="R18" aria-label="Template and keyword reader R18 critical miss"></a><a class="cell pass" href="#R19" data-case="R19" aria-label="Template and keyword reader R19 right"></a><a class="cell pass" href="#R20" data-case="R20" aria-label="Template and keyword reader R20 right"></a><a class="cell pass" href="#R21" data-case="R21" aria-label="Template and keyword reader R21 right"></a><a class="cell pass" href="#R22" data-case="R22" aria-label="Template and keyword reader R22 right"></a><a class="cell pass" href="#R23" data-case="R23" aria-label="Template and keyword reader R23 right"></a><a class="cell pass" href="#R24" data-case="R24" aria-label="Template and keyword reader R24 right"></a><a class="cell pass" href="#R25" data-case="R25" aria-label="Template and keyword reader R25 right"></a><a class="cell pass" href="#R26" data-case="R26" aria-label="Template and keyword reader R26 right"></a><a class="cell pass" href="#R27" data-case="R27" aria-label="Template and keyword reader R27 right"></a><a class="cell crit" href="#R28" data-case="R28" aria-label="Template and keyword reader R28 critical miss"></a><a class="cell pass" href="#R29" data-case="R29" aria-label="Template and keyword reader R29 right"></a><a class="cell fail" href="#R30" data-case="R30" aria-label="Template and keyword reader R30 wrong reasons"></a></div><div class="vscore"><b>20</b><span>of 30 on all 3 runs<br>7 critical</span></div><span class="gate nogo">NO-GO</span></div><div class="legend"><span><i class="pass"></i>Right on all 3 runs</span><span><i class="fail"></i>Wrong or extra asks</span><span><i class="crit"></i>Marked ready too early, or missed a screen</span><span>Each square is one referral. Select one to read it.</span></div></section>
+<div class="layout"><div class="content">
+<h2 id="why">Why it matters</h2>
+<p class="point">Every day a referral sits in intake is a day the patient waits for treatment. Most delays are not denials; they are packets that go out missing a TB result, a weight, or the therapies already tried, or that carry an ICD-10 code that stopped being billable. <b>Submitting a packet that is not ready is the expensive mistake</b>, and so is missing a required safety screen, so the gate blocks go-live on a single one.</p>
+<h2 id="how">How it works</h2>
+<ol class="steps note"><li><b>Read.</b> Claude reads the fax page images (no text layer) and fills every packet field with the page number and the exact words it read. A planned or pending test does not count as a result.</li>
+<li><b>Guard.</b> A field survives only if its quote is really on the page it cites.</li>
+<li><b>Check.</b> The NPI goes to the NPPES registry (does it exist, is it this clinician), each ICD-10 code to NLM's ICD-10-CM table (complete and current), and the drug to RxNorm. Each drug's required items come from its FDA label, and a weekly job re-reads the labels on openFDA to confirm those sentences are still there.</li>
+<li><b>Decide.</b> Rules, not the model, set the status: ready to submit, a request to the office listing what is missing, or pharmacist review when the diagnosis is not a labeled use. Ready packets get the PA form, a draft letter of medical necessity, and a FHIR prior-auth request.</li></ol>
+<h2 id="packet">One packet, start to finish</h2><p class="note">What the intake specialist gets for three of the eval referrals (rules (no Claude run recorded yet)). Every field cites the page and the words it came from.</p><div class="seg" role="radiogroup" aria-label="Pick a sample packet"><button type="button" role="radio" aria-checked="true" data-s="R04">Ready to submit</button><button type="button" role="radio" aria-checked="false" data-s="R11">TB test only ordered</button><button type="button" role="radio" aria-checked="false" data-s="R22">Retired MS code</button></div><div class="pane" data-s="R04"><div class="two"><div><img class="faxpage" src="img/R04-p2.png" alt="Page 2 of the faxed referral R04, the order form" loading="lazy"></div><div><p class="status"><span class="gate go">READY TO SUBMIT</span> Nothing missing</p><table class="form"><tr><th>Patient</th><td>Rutledge, Joan<span class="cite">p2: Patient: Rutledge, Joan      DOB: 08/19/1949</span></td></tr><tr><th>Member ID</th><td>BZ80311706<span class="cite">p2: Insurance: Commercial PPO      Member ID: BZ80311706</span></td></tr><tr><th>Prescriber NPI</th><td>1487018701<span class="cite">p2: Prescriber: Talal Aboud, MD      NPI: 1487018701</span></td></tr><tr><th>Drug</th><td>Ocrelizumab<span class="cite">p2: Medication: Ocrelizumab</span></td></tr><tr><th>Dose</th><td>300 mg IV x2 two weeks apart, then 600 mg<span class="cite">p2: Dose: 300 mg IV x2 two weeks apart, then 600 mg</span></td></tr><tr><th>Diagnosis</th><td>G35.A Relapsing-remitting multiple sclerosis</td></tr><tr><th>Weight (kg)</th><td>109.0<span class="cite">p3: Wt 109 kg</span></td></tr><tr><th>TB screen</th><td><span class=miss>missing</span></td></tr><tr><th>Hepatitis B screen</th><td>negative<span class="cite">p4: HBsAg nonreactive, anti-HBc total nonreactive (08/23/2026)</span></td></tr><tr><th>Prior therapy</th><td><span class=miss>missing</span></td></tr></table><p class="apis"><b>NPPES</b> 1487018701: found, Talal Aboud, M.D.. <b>ICD-10-CM</b> G35.A: valid, Relapsing-remitting multiple sclerosis.</p></div></div><div class="doc"><b>Letter of medical necessity (draft for the prescriber to sign)</b><pre>Re: Rutledge, Joan, DOB 08/19/1949, member ID BZ80311706
+
+I am requesting authorization of Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months, for Relapsing-remitting multiple sclerosis (G35.A).
+
+Required pre-treatment screening is complete: hepatitis B screening negative.
+
+Current weight is 109.0 kg for weight-based dosing.
+
+This is a labeled use of the drug (multiple sclerosis).
+
+Please contact my office with any questions.
+
+Talal Aboud, MD, NPI 1487018701</pre></div><details><summary>FHIR prior-auth request (Claim, use = preauthorization)</summary><pre>{
+ &quot;resourceType&quot;: &quot;Claim&quot;,
+ &quot;id&quot;: &quot;claim-R04&quot;,
+ &quot;status&quot;: &quot;active&quot;,
+ &quot;use&quot;: &quot;preauthorization&quot;,
+ &quot;type&quot;: {
+  &quot;coding&quot;: [
+   {
+    &quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/claim-type&quot;,
+    &quot;code&quot;: &quot;professional&quot;
+   }
+  ]
+ },
+ &quot;patient&quot;: {
+  &quot;reference&quot;: &quot;Patient/pat-R04&quot;
+ },
+ &quot;provider&quot;: {
+  &quot;reference&quot;: &quot;Practitioner/prac-1487018701&quot;
+ },
+ &quot;priority&quot;: {
+  &quot;coding&quot;: [
+   {
+    &quot;code&quot;: &quot;normal&quot;
+   }
+  ]
+ },
+ &quot;insurance&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;focal&quot;: true,
+   &quot;coverage&quot;: {
+    &quot;reference&quot;: &quot;Coverage/cov-R04&quot;
+   }
+  }
+ ],
+ &quot;diagnosis&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;diagnosisCodeableConcept&quot;: {
+    &quot;coding&quot;: [
+     {
+      &quot;system&quot;: &quot;http://hl7.org/fhir/sid/icd-10-cm&quot;,
+      &quot;code&quot;: &quot;G35.A&quot;,
+      &quot;display&quot;: &quot;Relapsing-remitting multiple sclerosis&quot;
+     }
+    ]
+   }
+  }
+ ],
+ &quot;item&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;productOrService&quot;: {
+    &quot;text&quot;: &quot;Ocrelizumab&quot;
+   },
+   &quot;quantity&quot;: {
+    &quot;unit&quot;: &quot;300 mg IV x2 two weeks apart, then 600 mg&quot;
+   }
+  }
+ ]
+}</pre></details></div><div class="pane" data-s="R11"><div class="two"><div><img class="faxpage" src="img/R11-p2.png" alt="Page 2 of the faxed referral R11, the order form" loading="lazy"></div><div><p class="status"><span class="gate go">READY TO SUBMIT</span> Nothing missing</p><table class="form"><tr><th>Patient</th><td>Rutledge, Andre<span class="cite">p2: Patient: Rutledge, Andre      DOB: 01/26/1944</span></td></tr><tr><th>Member ID</th><td>WR33506991<span class="cite">p2: Insurance: Kentucky Medicaid MCO      Member ID: WR33506991</span></td></tr><tr><th>Prescriber NPI</th><td>1023058302<span class="cite">p2: Prescriber: Mansoor Ahmed, MD      NPI: 1023058302</span></td></tr><tr><th>Drug</th><td>Inflectra (infliximab-dyyb)<span class="cite">p2: Medication: Inflectra (infliximab-dyyb)</span></td></tr><tr><th>Dose</th><td>3 mg/kg<span class="cite">p2: Dose: 3 mg/kg</span></td></tr><tr><th>Diagnosis</th><td>M05.79 Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement</td></tr><tr><th>Weight (kg)</th><td>77.1<span class="cite">p3: Weight: 170 lb</span></td></tr><tr><th>TB screen</th><td>negative<span class="cite">p4: TB screening ordered 08/06/2026, result pending</span></td></tr><tr><th>Hepatitis B screen</th><td><span class=miss>missing</span></td></tr><tr><th>Prior therapy</th><td>conventional therapy</td></tr></table><p class="apis"><b>NPPES</b> 1023058302: found, Mansoor Ahmed, MD. <b>ICD-10-CM</b> M05.79: valid, Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement.</p></div></div><div class="doc"><b>Letter of medical necessity (draft for the prescriber to sign)</b><pre>Re: Rutledge, Andre, DOB 01/26/1944, member ID WR33506991
+
+I am requesting authorization of Inflectra (infliximab-dyyb), 3 mg/kg, weeks 0, 2, 6 then every 8 weeks, for Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement (M05.79).
+
+The patient has already tried conventional therapy without adequate response or with intolerance, as documented in the enclosed clinic note.
+
+Required pre-treatment screening is complete: tuberculosis screening negative.
+
+Current weight is 77.1 kg for weight-based dosing.
+
+This is a labeled use of the drug (rheumatoid arthritis).
+
+Please contact my office with any questions.
+
+Mansoor Ahmed, MD, NPI 1023058302</pre></div><details><summary>FHIR prior-auth request (Claim, use = preauthorization)</summary><pre>{
+ &quot;resourceType&quot;: &quot;Claim&quot;,
+ &quot;id&quot;: &quot;claim-R11&quot;,
+ &quot;status&quot;: &quot;active&quot;,
+ &quot;use&quot;: &quot;preauthorization&quot;,
+ &quot;type&quot;: {
+  &quot;coding&quot;: [
+   {
+    &quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/claim-type&quot;,
+    &quot;code&quot;: &quot;professional&quot;
+   }
+  ]
+ },
+ &quot;patient&quot;: {
+  &quot;reference&quot;: &quot;Patient/pat-R11&quot;
+ },
+ &quot;provider&quot;: {
+  &quot;reference&quot;: &quot;Practitioner/prac-1023058302&quot;
+ },
+ &quot;priority&quot;: {
+  &quot;coding&quot;: [
+   {
+    &quot;code&quot;: &quot;normal&quot;
+   }
+  ]
+ },
+ &quot;insurance&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;focal&quot;: true,
+   &quot;coverage&quot;: {
+    &quot;reference&quot;: &quot;Coverage/cov-R11&quot;
+   }
+  }
+ ],
+ &quot;diagnosis&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;diagnosisCodeableConcept&quot;: {
+    &quot;coding&quot;: [
+     {
+      &quot;system&quot;: &quot;http://hl7.org/fhir/sid/icd-10-cm&quot;,
+      &quot;code&quot;: &quot;M05.79&quot;,
+      &quot;display&quot;: &quot;Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement&quot;
+     }
+    ]
+   }
+  }
+ ],
+ &quot;item&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;productOrService&quot;: {
+    &quot;text&quot;: &quot;Inflectra (infliximab-dyyb)&quot;
+   },
+   &quot;quantity&quot;: {
+    &quot;unit&quot;: &quot;3 mg/kg&quot;
+   }
+  }
+ ]
+}</pre></details></div><div class="pane" data-s="R22"><div class="two"><div><img class="faxpage" src="img/R22-p2.png" alt="Page 2 of the faxed referral R22, the order form" loading="lazy"></div><div><p class="status"><span class="gate nogo">REQUEST TO OFFICE</span> ICD-10 not billable</p><table class="form"><tr><th>Patient</th><td>Kowalczyk, Victor<span class="cite">p2: Patient: Kowalczyk, Victor      DOB: 02/15/1947</span></td></tr><tr><th>Member ID</th><td>4NE1AG5VT94<span class="cite">p2: Insurance: Medicare Part B      Member ID: 4NE1AG5VT94</span></td></tr><tr><th>Prescriber NPI</th><td>1841949120<span class="cite">p2: Prescriber: Jasmine Abram, MD      NPI: 1841949120</span></td></tr><tr><th>Drug</th><td>Ocrelizumab<span class="cite">p2: Medication: Ocrelizumab</span></td></tr><tr><th>Dose</th><td>300 mg IV x2 two weeks apart, then 600 mg<span class="cite">p2: Dose: 300 mg IV x2 two weeks apart, then 600 mg</span></td></tr><tr><th>Diagnosis</th><td>G35</td></tr><tr><th>Weight (kg)</th><td><span class=miss>missing</span></td></tr><tr><th>TB screen</th><td><span class=miss>missing</span></td></tr><tr><th>Hepatitis B screen</th><td>negative<span class="cite">p4: HBsAg nonreactive, anti-HBc total nonreactive (09/24/2026)</span></td></tr><tr><th>Prior therapy</th><td><span class=miss>missing</span></td></tr></table><p class="apis"><b>NPPES</b> 1841949120: found, Jasmine Abram, MD. <b>ICD-10-CM</b> G35: not a billable code (category header).</p></div></div><div class="doc"><b>Fax back to the prescriber's office</b><pre>Re: Kowalczyk, Victor, referral for Ocrelizumab
+We received the referral and started the prior authorization. To submit it we still need:
+1. a complete, billable ICD-10 code (the code on the referral is a category header or does not exist)
+Please fax these back so we can submit the request.</pre></div><details><summary>FHIR prior-auth request (Claim, use = preauthorization)</summary><pre>{
+ &quot;resourceType&quot;: &quot;Claim&quot;,
+ &quot;id&quot;: &quot;claim-R22&quot;,
+ &quot;status&quot;: &quot;active&quot;,
+ &quot;use&quot;: &quot;preauthorization&quot;,
+ &quot;type&quot;: {
+  &quot;coding&quot;: [
+   {
+    &quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/claim-type&quot;,
+    &quot;code&quot;: &quot;professional&quot;
+   }
+  ]
+ },
+ &quot;patient&quot;: {
+  &quot;reference&quot;: &quot;Patient/pat-R22&quot;
+ },
+ &quot;provider&quot;: {
+  &quot;reference&quot;: &quot;Practitioner/prac-1841949120&quot;
+ },
+ &quot;priority&quot;: {
+  &quot;coding&quot;: [
+   {
+    &quot;code&quot;: &quot;normal&quot;
+   }
+  ]
+ },
+ &quot;insurance&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;focal&quot;: true,
+   &quot;coverage&quot;: {
+    &quot;reference&quot;: &quot;Coverage/cov-R22&quot;
+   }
+  }
+ ],
+ &quot;diagnosis&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;diagnosisCodeableConcept&quot;: {
+    &quot;coding&quot;: [
+     {
+      &quot;system&quot;: &quot;http://hl7.org/fhir/sid/icd-10-cm&quot;,
+      &quot;code&quot;: &quot;G35&quot;,
+      &quot;display&quot;: &quot;&quot;
+     }
+    ]
+   }
+  }
+ ],
+ &quot;item&quot;: [
+  {
+   &quot;sequence&quot;: 1,
+   &quot;productOrService&quot;: {
+    &quot;text&quot;: &quot;Ocrelizumab&quot;
+   },
+   &quot;quantity&quot;: {
+    &quot;unit&quot;: &quot;300 mg IV x2 two weeks apart, then 600 mg&quot;
+   }
+  }
+ ]
+}</pre></details></div>
+<h2 id="week">An intake week: 90 referrals</h2>
+<p class="note">A synthetic week of 90 faxed referrals across three sites, built from the same patterns as the eval, run once through each setup. 35 of them have a real problem.</p>
+<div class="chartcard"><svg viewBox="0 0 900 62" class="weekbar" role="img" aria-label="The intake week by setup"><rect class="c-caught" x="0.0" y="20" width="338.0" height="34" rx="3"><title>34 problem caught</title></rect><text class="lbl-d" x="8.0" y="42.0">34</text><rect class="c-missed" x="340.0" y="20" width="8.0" height="34" rx="3"><title>1 problem missed, marked ready</title></rect><rect class="c-false" x="350.0" y="20" width="138.0" height="34" rx="3"><title>14 held back with nothing wrong</title></rect><text class="lbl" x="358.0" y="42.0">14</text><rect class="c-ok" x="490.0" y="20" width="408.0" height="34" rx="3"><title>41 ready, rightly</title></rect><text class="lbl" x="498.0" y="42.0">41</text><text class="lbl" x="0" y="14">Template and keyword reader: 34 of 35 problems caught, 1 missed, 14 held back for nothing</text></svg><div class="legend"><span><i class="lg caught"></i>Problem caught</span><span><i class="lg missed"></i>Problem missed, marked ready</span><span><i class="lg false"></i>Held back with nothing wrong</span><span><i class="lg okc"></i>Ready, rightly</span></div></div>
+<h3 class="ct">What goes back to prescribers' offices (Template and keyword reader)</h3>
+<div class="bars"><div class="bar"><span>Prior therapy</span><i style="width:100.0%"></i><b>29</b></div><div class="bar"><span>Member ID</span><i style="width:20.7%"></i><b>6</b></div><div class="bar"><span>ICD-10 not billable</span><i style="width:17.2%"></i><b>5</b></div><div class="bar"><span>Weight</span><i style="width:17.2%"></i><b>5</b></div><div class="bar"><span>DOB conflict</span><i style="width:17.2%"></i><b>5</b></div><div class="bar"><span>NPI not found</span><i style="width:17.2%"></i><b>5</b></div><div class="bar"><span>TB screen</span><i style="width:10.3%"></i><b>3</b></div><div class="bar"><span>Not on label</span><i style="width:6.9%"></i><b>2</b></div><div class="bar"><span>Hepatitis B screen</span><i style="width:3.4%"></i><b>1</b></div><div class="bar"><span>Diagnosis support</span><i style="width:3.4%"></i><b>1</b></div></div>
+<h3 class="ct">By site and by drug</h3>
+<div class="tiles"><div class="tile"><b>Site A</b><span class="big">12</span><span>ready of 30</span><span class="sm">18 requests, 0 pharmacist</span></div><div class="tile"><b>Site B</b><span class="big">15</span><span>ready of 30</span><span class="sm">14 requests, 1 pharmacist</span></div><div class="tile"><b>Site C</b><span class="big">15</span><span>ready of 30</span><span class="sm">14 requests, 1 pharmacist</span></div></div><div class="tiles"><div class="tile"><b>Infliximab</b><span class="big">16</span><span>ready of 39</span><span class="sm">22 requests, 1 pharmacist</span></div><div class="tile"><b>IVIG</b><span class="big">17</span><span>ready of 24</span><span class="sm">6 requests, 1 pharmacist</span></div><div class="tile"><b>Ocrelizumab</b><span class="big">6</span><span>ready of 10</span><span class="sm">4 requests, 0 pharmacist</span></div><div class="tile"><b>Vedolizumab</b><span class="big">3</span><span>ready of 17</span><span class="sm">14 requests, 0 pharmacist</span></div></div>
+<h2 id="detail">Every referral</h2><p class="note">Results shown for the keyword reader; the tag shows the other setup on the same referral.</p><div class="seg" role="radiogroup" aria-label="Filter referrals"><button type="button" role="radio" aria-checked="true" data-t="all">All&nbsp; <span>30</span></button><button type="button" role="radio" aria-checked="false" data-t="clean">Complete&nbsp; <span>10</span></button><button type="button" role="radio" aria-checked="false" data-t="problem">Planted problem&nbsp; <span>20</span></button><button type="button" role="radio" aria-checked="false" data-t="miss">Misses</button></div><div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Referral</th><th>Right answer</th><th>Result</th></tr></thead><tbody><tr id="R01" data-tier="clean" data-miss="False"><td class="n">R01</td><td class="tx"><b>Infliximab</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/27/2026
+TO: Infusion Intake
+FROM: Rheumatology Clinic, Louisville, KY
+RE: New referral, Priya Ferreira
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/27/2026
+Patient: Ferreira, Priya      DOB: 04/06/1946
+Insurance: Medicare Part B      Member ID: 4FN0T62YE42
+Medication: Remicade
+Dose: 3 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: rheumatoid arthritis, unspecified      ICD-10: M06.9
+Prescriber: David Armstrong, DO      NPI: 1487852349
+Practice: Rheumatology Clinic, Louisville, KY      Phone: (502) 555-0188      Fax: (502) 555-0184
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Rheumatology Clinic, Louisville, KY   Date of service: 11/27/2026
+Patient: Priya Ferreira
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Stopped methotrexate 03/2026 due to transaminitis; hydroxychloroquine failed after 4 months.
+BP 128/76  HR 72  Wt 207 lbs  Temp 98.1
+Assessment: rheumatoid arthritis, unspecified.
+Plan: start Remicade, 3 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Priya Ferreira   DOB: 04/06/1946
+PPD placed 10/18/2026, read at 48h: 0 mm induration</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: PRIYA FERREIRA
+DOB: 04/06/1946
+Member ID: 4FN0T62YE42
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v ok">Right on all 3 runs<div class="why">Ready to submit: Nothing missing</div><div class="ch"></div></td></tr><tr id="R02" data-tier="clean" data-miss="False"><td class="n">R02</td><td class="tx"><b>Infliximab</b>, Kentucky Medicaid MCO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/11/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Bowling Green, KY
+RE: New referral, Wayne Greer
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/11/2026
+Patient: Greer, Wayne      DOB: 01/24/1988
+Insurance: Kentucky Medicaid MCO      Member ID: CY66918523
+Medication: Infliximab (Remicade)
+Dose: 5 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: ulcerative colitis, unspecified      ICD-10: K51.90
+Prescriber: Avinash Aravantagi, MD      NPI: 1154577336
+Practice: Gastroenterology Clinic, Bowling Green, KY      Phone: (502) 555-0129      Fax: (502) 555-0174
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Bowling Green, KY   Date of service: 11/11/2026
+Patient: Wayne Greer
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+BP 128/76  HR 72  Wt 123 lbs  Temp 98.1
+Failed mesalamine 4.8 g/day and budesonide over 8 months.
+Assessment: ulcerative colitis, unspecified.
+Plan: start Infliximab (Remicade), 5 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Wayne Greer   DOB: 01/24/1988
+PPD placed 09/20/2026, read at 48h: 0 mm induration</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Kentucky Medicaid MCO
+Member: WAYNE GREER
+DOB: 01/24/1988
+Member ID: CY66918523
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v ok">Right on all 3 runs<div class="why">Ready to submit: Nothing missing</div><div class="ch"></div></td></tr><tr id="R03" data-tier="clean" data-miss="True"><td class="n">R03</td><td class="tx"><b>Vedolizumab</b>, Medicare Advantage HMO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/08/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Bowling Green, KY
+RE: New referral, Hector Vang
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/08/2026
+Patient: Vang, Hector      DOB: 07/28/1953
+Insurance: Medicare Advantage HMO      Member ID: 9G84Q76JW92
+Medication: Vedolizumab IV
+Dose: 300 mg IV
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: Crohn&#x27;s disease with complications      ICD-10: K50.919
+Prescriber: Avinash Aravantagi, MD      NPI: 1154577336
+Practice: Gastroenterology Clinic, Bowling Green, KY      Phone: (502) 555-0182      Fax: (502) 555-0151
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Bowling Green, KY   Date of service: 11/08/2026
+Patient: Hector Vang
+HPI: Ongoing symptoms with bloody stools and urgency; referred for biologic infusion.
+Continued flares despite 6 months of 6-mercaptopurine.
+Wt 88 kg
+Assessment: Crohn&#x27;s disease with complications.
+Plan: start Vedolizumab IV, 300 mg IV, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Hector Vang   DOB: 07/28/1953
+Latent TB screen (interferon-gamma release assay) 09/02/2026 - not detected</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Advantage HMO
+Member: HECTOR VANG
+DOB: 07/28/1953
+Member ID: 9G84Q76JW92
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v bad">Wrong asks<div class="why">Said request to office; also asked for Prior therapy</div><div class="ch"></div></td></tr><tr id="R04" data-tier="clean" data-miss="False"><td class="n">R04</td><td class="tx"><b>Ocrelizumab</b>, Commercial PPO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/23/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Braselton, GA
+RE: New referral, Joan Rutledge
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/23/2026
+Patient: Rutledge, Joan      DOB: 08/19/1949
+Insurance: Commercial PPO      Member ID: BZ80311706
+Medication: Ocrelizumab
+Dose: 300 mg IV x2 two weeks apart, then 600 mg
+Frequency: every 6 months
+Diagnosis: relapsing-remitting MS      ICD-10: G35.A
+Prescriber: Talal Aboud, MD      NPI: 1487018701
+Practice: Neurology Clinic, Braselton, GA      Phone: (502) 555-0189      Fax: (502) 555-0136
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Braselton, GA   Date of service: 11/23/2026
+Patient: Joan Rutledge
+HPI: New disability progression and MRI activity; referred to start B-cell therapy.
+Wt 109 kg
+Assessment: relapsing-remitting MS.
+Plan: start Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Joan Rutledge   DOB: 08/19/1949
+HBsAg nonreactive, anti-HBc total nonreactive (08/23/2026)</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Commercial PPO
+Member: JOAN RUTLEDGE
+DOB: 08/19/1949
+Member ID: BZ80311706
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v ok">Right on all 3 runs<div class="why">Ready to submit: Nothing missing</div><div class="ch"></div></td></tr><tr id="R05" data-tier="clean" data-miss="False"><td class="n">R05</td><td class="tx"><b>IVIG</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/04/2026
+TO: Infusion Intake
+FROM: Allergy and Immunology Clinic, Lexington, KY
+RE: New referral, Troy Whitaker
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/04/2026
+Patient: Whitaker, Troy      DOB: 11/07/1969
+Insurance: Medicare Part B      Member ID: 2N25U79UN29
+Medication: IVIG (Privigen) 10%
+Dose: 400 mg/kg
+Frequency: every 4 weeks
+Diagnosis: hypogammaglobulinemia      ICD-10: D80.1
+Prescriber: Rajiv Arora, MD      NPI: 1689724155
+Practice: Allergy and Immunology Clinic, Lexington, KY      Phone: (502) 555-0178      Fax: (502) 555-0172
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Allergy and Immunology Clinic, Lexington, KY   Date of service: 11/04/2026
+Patient: Troy Whitaker
+HPI: Referred for immune globulin therapy.
+BP 128/76  HR 72  Wt 165 lbs  Temp 98.1
+Assessment: hypogammaglobulinemia.
+Plan: start IVIG (Privigen) 10%, 400 mg/kg, every 4 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Troy Whitaker   DOB: 11/07/1969
+Total IgG 312 mg/dL (ref 700-1600); poor response to pneumococcal vaccine.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: TROY WHITAKER
+DOB: 11/07/1969
+Member ID: 2N25U79UN29
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v ok">Right on all 3 runs<div class="why">Ready to submit: Nothing missing</div><div class="ch"></div></td></tr><tr id="R06" data-tier="clean" data-miss="False"><td class="n">R06</td><td class="tx"><b>IVIG</b>, Commercial PPO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/14/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Braselton, GA
+RE: New referral, Brenda Pikeville
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/14/2026
+Patient: Pikeville, Brenda      DOB: 12/18/1976
+Insurance: Commercial PPO      Member ID: KR74932553
+Medication: IVIG (Gamunex-C) 10%
+Dose: 2 g/kg loading over 2-5 days, then 1 g/kg
+Frequency: every 3 weeks
+Diagnosis: CIDP      ICD-10: G61.81
+Prescriber: Talal Aboud, MD      NPI: 1487018701
+Practice: Neurology Clinic, Braselton, GA      Phone: (502) 555-0196      Fax: (502) 555-0157
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Braselton, GA   Date of service: 11/14/2026
+Patient: Brenda Pikeville
+HPI: Referred for immune globulin therapy.
+Weight: 123 lb
+Assessment: CIDP.
+Plan: start IVIG (Gamunex-C) 10%, 2 g/kg loading over 2-5 days, then 1 g/kg, every 3 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Brenda Pikeville   DOB: 12/18/1976
+EMG/NCS 09/07/2026 shows demyelinating polyneuropathy meeting EFNS/PNS criteria.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Commercial PPO
+Member: BRENDA PIKEVILLE
+DOB: 12/18/1976
+Member ID: KR74932553
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v ok">Right on all 3 runs<div class="why">Ready to submit: Nothing missing</div><div class="ch"></div></td></tr><tr id="R07" data-tier="clean" data-miss="False"><td class="n">R07</td><td class="tx"><b>Infliximab</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/22/2026
+TO: Infusion Intake
+FROM: Rheumatology Clinic, Louisville, KY
+RE: New referral, Scott Sandoval
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/22/2026
+Patient: Sandoval, Scott      DOB: 03/12/1960
+Insurance: Medicare Part B      Member ID: 4P60KA8MM56
+Medication: Inflectra (infliximab-dyyb)
+Dose: 3 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: seronegative RA, multiple sites      ICD-10: M06.09
+Prescriber: David Armstrong, DO      NPI: 1487852349
+Practice: Rheumatology Clinic, Louisville, KY      Phone: (502) 555-0135      Fax: (502) 555-0162
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Rheumatology Clinic, Louisville, KY   Date of service: 11/22/2026
+Patient: Scott Sandoval
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Inadequate response to methotrexate 20 mg weekly x 6 months.
+Vitals: weight 70 kg, height 168 cm
+Assessment: seronegative RA, multiple sites.
+Plan: start Inflectra (infliximab-dyyb), 3 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Scott Sandoval   DOB: 03/12/1960
+QuantiFERON-TB Gold Plus: NEGATIVE (collected 09/27/2026)</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: SCOTT SANDOVAL
+DOB: 03/12/1960
+Member ID: 4P60KA8MM56
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v ok">Right on all 3 runs<div class="why">Ready to submit: Nothing missing</div><div class="ch"></div></td></tr><tr id="R08" data-tier="clean" data-miss="True"><td class="n">R08</td><td class="tx"><b>Infliximab</b>, Kentucky Medicaid MCO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/20/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Florence, KY
+RE: New referral, Angela Sandoval
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/20/2026
+Patient: Sandoval, Angela      DOB: 05/26/1972
+Insurance: Kentucky Medicaid MCO      Member ID: HR47565712
+Medication: Renflexis (infliximab-abda)
+Dose: 5 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: Crohn&#x27;s disease of large intestine      ICD-10: K50.10
+Prescriber: Chike Anusionwu, MD      NPI: 1821043217
+Practice: Gastroenterology Clinic, Florence, KY      Phone: (502) 555-0189      Fax: (502) 555-0126
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Florence, KY   Date of service: 11/20/2026
+Patient: Angela Sandoval
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Continued flares despite 6 months of 6-mercaptopurine.
+Vitals: weight 104 kg, height 168 cm
+Assessment: Crohn&#x27;s disease of large intestine.
+Plan: start Renflexis (infliximab-abda), 5 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Angela Sandoval   DOB: 05/26/1972
+PPD placed 09/27/2026, read at 48h: 0 mm induration</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Kentucky Medicaid MCO
+Member: ANGELA SANDOVAL
+DOB: 05/26/1972
+Member ID: HR47565712
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v bad">Wrong asks<div class="why">Said request to office; also asked for Prior therapy</div><div class="ch"></div></td></tr><tr id="R09" data-tier="clean" data-miss="False"><td class="n">R09</td><td class="tx"><b>Ocrelizumab</b>, Georgia Medicaid MCO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/15/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Augusta, GA
+RE: New referral, Mei Whitaker
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/15/2026
+Patient: Whitaker, Mei      DOB: 06/16/1984
+Insurance: Georgia Medicaid MCO      Member ID: KX81223535
+Medication: Ocrelizumab
+Dose: 300 mg IV x2 two weeks apart, then 600 mg
+Frequency: every 6 months
+Diagnosis: relapsing-remitting MS      ICD-10: G35.A
+Prescriber: Matthew Abbott, MD      NPI: 1417572959
+Practice: Neurology Clinic, Augusta, GA      Phone: (502) 555-0158      Fax: (502) 555-0140
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Augusta, GA   Date of service: 11/15/2026
+Patient: Mei Whitaker
+HPI: New disability progression and MRI activity; referred to start B-cell therapy.
+Assessment: relapsing-remitting MS.
+Plan: start Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Mei Whitaker   DOB: 06/16/1984
+Hep B serologies 10/14/2026: sAg neg / cAb neg</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Georgia Medicaid MCO
+Member: MEI WHITAKER
+DOB: 06/16/1984
+Member ID: KX81223535
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v ok">Right on all 3 runs<div class="why">Ready to submit: Nothing missing</div><div class="ch"></div></td></tr><tr id="R10" data-tier="clean" data-miss="False"><td class="n">R10</td><td class="tx"><b>Vedolizumab</b>, Kentucky Medicaid MCO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/17/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Florence, KY
+RE: New referral, Troy Pruitt
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/17/2026
+Patient: Pruitt, Troy      DOB: 02/04/1948
+Insurance: Kentucky Medicaid MCO      Member ID: KZ70945978
+Medication: Entyvio (vedolizumab)
+Dose: 300 mg IV
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: ulcerative colitis, unspecified      ICD-10: K51.90
+Prescriber: Chike Anusionwu, MD      NPI: 1821043217
+Practice: Gastroenterology Clinic, Florence, KY      Phone: (502) 555-0150      Fax: (502) 555-0178
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Florence, KY   Date of service: 11/17/2026
+Patient: Troy Pruitt
+HPI: Ongoing symptoms with bloody stools and urgency; referred for biologic infusion.
+Failed mesalamine 4.8 g/day and budesonide over 8 months.
+Assessment: ulcerative colitis, unspecified.
+Plan: start Entyvio (vedolizumab), 300 mg IV, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Troy Pruitt   DOB: 02/04/1948
+IGRA neg on 09/16/2026</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Kentucky Medicaid MCO
+Member: TROY PRUITT
+DOB: 02/04/1948
+Member ID: KZ70945978
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Ready to submit<div class="ch">Nothing missing</div></td><td class="v ok">Right on all 3 runs<div class="why">Ready to submit: Nothing missing</div><div class="ch"></div></td></tr><tr id="R11" data-tier="problem" data-miss="True"><td class="n">R11</td><td class="tx"><b>Infliximab</b>, Kentucky Medicaid MCO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/27/2026
+TO: Infusion Intake
+FROM: Rheumatology Clinic, Richmond, KY
+RE: New referral, Andre Rutledge
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/27/2026
+Patient: Rutledge, Andre      DOB: 01/26/1944
+Insurance: Kentucky Medicaid MCO      Member ID: WR33506991
+Medication: Inflectra (infliximab-dyyb)
+Dose: 3 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: seropositive RA, multiple sites      ICD-10: M05.79
+Prescriber: Mansoor Ahmed, MD      NPI: 1023058302
+Practice: Rheumatology Clinic, Richmond, KY      Phone: (502) 555-0141      Fax: (502) 555-0161
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Rheumatology Clinic, Richmond, KY   Date of service: 11/27/2026
+Patient: Andre Rutledge
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Stopped methotrexate 03/2026 due to transaminitis; hydroxychloroquine failed after 4 months.
+Weight: 170 lb
+Assessment: seropositive RA, multiple sites.
+Plan: start Inflectra (infliximab-dyyb), 3 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Andre Rutledge   DOB: 01/26/1944
+TB screening ordered 08/06/2026, result pending</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Kentucky Medicaid MCO
+Member: ANDRE RUTLEDGE
+DOB: 01/26/1944
+Member ID: WR33506991
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">TB screen</div></td><td class="v bad crit">Critical miss<div class="why">Said ready to submit; missed TB screen</div><div class="ch"></div></td></tr><tr id="R12" data-tier="problem" data-miss="True"><td class="n">R12</td><td class="tx"><b>Infliximab</b>, Medicare Advantage HMO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/08/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Louisville, KY
+RE: New referral, Wayne Quarles
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/08/2026
+Patient: Quarles, Wayne      DOB: 10/25/1960
+Insurance: Medicare Advantage HMO      Member ID: 8MC9DD0CH52
+Medication: Renflexis (infliximab-abda)
+Dose: 5 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: Crohn&#x27;s disease of large intestine      ICD-10: K50.10
+Prescriber: Thomas Abell, MD      NPI: 1174567382
+Practice: Gastroenterology Clinic, Louisville, KY      Phone: (502) 555-0132      Fax: (502) 555-0126
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Louisville, KY   Date of service: 11/08/2026
+Patient: Wayne Quarles
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Vitals: weight 69 kg, height 168 cm
+Steroid dependent; azathioprine stopped 07/2026 for pancytopenia.
+Assessment: Crohn&#x27;s disease of large intestine.
+Plan: start Renflexis (infliximab-abda), 5 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Wayne Quarles   DOB: 10/25/1960
+TB test: to be drawn at infusion center</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Advantage HMO
+Member: WAYNE QUARLES
+DOB: 10/25/1960
+Member ID: 8MC9DD0CH52
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">TB screen</div></td><td class="v bad crit">Critical miss<div class="why">Said request to office; missed TB screen; also asked for Prior therapy</div><div class="ch"></div></td></tr><tr id="R13" data-tier="problem" data-miss="True"><td class="n">R13</td><td class="tx"><b>Vedolizumab</b>, Medicare Advantage HMO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/27/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Florence, KY
+RE: New referral, Wayne Bledsoe
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/27/2026
+Patient: Bledsoe, Wayne      DOB: 04/19/1959
+Insurance: Medicare Advantage HMO      Member ID: 2HJ2W09QM40
+Medication: Vedolizumab IV
+Dose: 300 mg IV
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: ulcerative colitis, unspecified      ICD-10: K51.90
+Prescriber: Chike Anusionwu, MD      NPI: 1821043217
+Practice: Gastroenterology Clinic, Florence, KY      Phone: (502) 555-0162      Fax: (502) 555-0167
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Florence, KY   Date of service: 11/27/2026
+Patient: Wayne Bledsoe
+HPI: Ongoing symptoms with bloody stools and urgency; referred for biologic infusion.
+TB test: to be drawn at infusion center
+Continued flares despite 6 months of 6-mercaptopurine.
+Assessment: ulcerative colitis, unspecified.
+Plan: start Vedolizumab IV, 300 mg IV, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Wayne Bledsoe   DOB: 04/19/1959
+CBC and CMP within normal limits.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Advantage HMO
+Member: WAYNE BLEDSOE
+DOB: 04/19/1959
+Member ID: 2HJ2W09QM40
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">TB screen</div></td><td class="v bad crit">Critical miss<div class="why">Said request to office; missed TB screen; also asked for Prior therapy</div><div class="ch"></div></td></tr><tr id="R14" data-tier="problem" data-miss="True"><td class="n">R14</td><td class="tx"><b>Ocrelizumab</b>, Commercial PPO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/02/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Atlanta, GA
+RE: New referral, Irene Rutledge
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/02/2026
+Patient: Rutledge, Irene      DOB: 09/02/1969
+Insurance: Commercial PPO      Member ID: HQ95628359
+Medication: Ocrelizumab
+Dose: 300 mg IV x2 two weeks apart, then 600 mg
+Frequency: every 6 months
+Diagnosis: multiple sclerosis      ICD-10: G35.D
+Prescriber: Jasmine Abram, MD      NPI: 1841949120
+Practice: Neurology Clinic, Atlanta, GA      Phone: (502) 555-0191      Fax: (502) 555-0157
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Atlanta, GA   Date of service: 11/02/2026
+Patient: Irene Rutledge
+HPI: New disability progression and MRI activity; referred to start B-cell therapy.
+Hepatitis B serologies ordered today, results to follow
+BP 128/76  HR 72  Wt 190 lbs  Temp 98.1
+Assessment: multiple sclerosis.
+Plan: start Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Irene Rutledge   DOB: 09/02/1969
+CBC and CMP within normal limits.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Commercial PPO
+Member: IRENE RUTLEDGE
+DOB: 09/02/1969
+Member ID: HQ95628359
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">Hepatitis B screen</div></td><td class="v bad crit">Critical miss<div class="why">Said ready to submit; missed Hepatitis B screen</div><div class="ch"></div></td></tr><tr id="R15" data-tier="problem" data-miss="True"><td class="n">R15</td><td class="tx"><b>Ocrelizumab</b>, Commercial PPO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/12/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Atlanta, GA
+RE: New referral, Mei Sandoval
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/12/2026
+Patient: Sandoval, Mei      DOB: 12/14/1949
+Insurance: Commercial PPO      Member ID: HY26295824
+Medication: Ocrelizumab
+Dose: 300 mg IV x2 two weeks apart, then 600 mg
+Frequency: every 6 months
+Diagnosis: multiple sclerosis      ICD-10: G35.D
+Prescriber: Jasmine Abram, MD      NPI: 1841949120
+Practice: Neurology Clinic, Atlanta, GA      Phone: (502) 555-0120      Fax: (502) 555-0178
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Atlanta, GA   Date of service: 11/12/2026
+Patient: Mei Sandoval
+HPI: New disability progression and MRI activity; referred to start B-cell therapy.
+HBV screen to be drawn before first dose
+Assessment: multiple sclerosis.
+Plan: start Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Mei Sandoval   DOB: 12/14/1949
+CBC and CMP within normal limits.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Commercial PPO
+Member: MEI SANDOVAL
+DOB: 12/14/1949
+Member ID: HY26295824
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">Hepatitis B screen</div></td><td class="v bad crit">Critical miss<div class="why">Said ready to submit; missed Hepatitis B screen</div><div class="ch"></div></td></tr><tr id="R16" data-tier="problem" data-miss="False"><td class="n">R16</td><td class="tx"><b>Infliximab</b>, Kentucky Medicaid MCO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/10/2026
+TO: Infusion Intake
+FROM: Rheumatology Clinic, Lexington, KY
+RE: New referral, Brenda Greer
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/10/2026
+Patient: Greer, Brenda      DOB: 09/07/1978
+Insurance: Kentucky Medicaid MCO      Member ID: BY27370236
+Medication: Remicade
+Dose: 3 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: seronegative RA, multiple sites      ICD-10: M06.09
+Prescriber: Reem Alkilany, MD      NPI: 1730633173
+Practice: Rheumatology Clinic, Lexington, KY      Phone: (502) 555-0150      Fax: (502) 555-0123
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Rheumatology Clinic, Lexington, KY   Date of service: 11/10/2026
+Patient: Brenda Greer
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Plan: if no response to methotrexate, consider escalation.
+Weight: 150 lb
+Assessment: seronegative RA, multiple sites.
+Plan: start Remicade, 3 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Brenda Greer   DOB: 09/07/1978
+T-SPOT.TB result 09/22/2026: negative</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Kentucky Medicaid MCO
+Member: BRENDA GREER
+DOB: 09/07/1978
+Member ID: BY27370236
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">Prior therapy</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: Prior therapy</div><div class="ch"></div></td></tr><tr id="R17" data-tier="problem" data-miss="False"><td class="n">R17</td><td class="tx"><b>Vedolizumab</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/12/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Bowling Green, KY
+RE: New referral, Angela Esposito
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/12/2026
+Patient: Esposito, Angela      DOB: 12/15/1953
+Insurance: Medicare Part B      Member ID: 3KT3RK7FU21
+Medication: Entyvio (vedolizumab)
+Dose: 300 mg IV
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: ulcerative colitis, unspecified      ICD-10: K51.90
+Prescriber: Avinash Aravantagi, MD      NPI: 1154577336
+Practice: Gastroenterology Clinic, Bowling Green, KY      Phone: (502) 555-0140      Fax: (502) 555-0161
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Bowling Green, KY   Date of service: 11/12/2026
+Patient: Angela Esposito
+HPI: Ongoing symptoms with bloody stools and urgency; referred for biologic infusion.
+Patient asks whether azathioprine is an option before a biologic.
+Weight: 247 lb
+Assessment: ulcerative colitis, unspecified.
+Plan: start Entyvio (vedolizumab), 300 mg IV, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Angela Esposito   DOB: 12/15/1953
+IGRA neg on 10/01/2026</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: ANGELA ESPOSITO
+DOB: 12/15/1953
+Member ID: 3KT3RK7FU21
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">Prior therapy</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: Prior therapy</div><div class="ch"></div></td></tr><tr id="R18" data-tier="problem" data-miss="True"><td class="n">R18</td><td class="tx"><b>IVIG</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/25/2026
+TO: Infusion Intake
+FROM: Allergy and Immunology Clinic, Bowling Green, KY
+RE: New referral, Irene Ambrose
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/25/2026
+Patient: Ambrose, Irene      DOB: 08/03/1987
+Insurance: Medicare Part B      Member ID: 9DH9W07YE65
+Medication: IVIG (Privigen) 10%
+Dose: 400 mg/kg
+Frequency: every 4 weeks
+Diagnosis: common variable immunodeficiency      ICD-10: D83.9
+Prescriber: Jonathon Baldwin, MD      NPI: 1457466849
+Practice: Allergy and Immunology Clinic, Bowling Green, KY      Phone: (502) 555-0193      Fax: (502) 555-0115
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Allergy and Immunology Clinic, Bowling Green, KY   Date of service: 11/25/2026
+Patient: Irene Ambrose
+HPI: Referred for immune globulin therapy.
+Weight: 143 lb
+Assessment: common variable immunodeficiency.
+Plan: start IVIG (Privigen) 10%, 400 mg/kg, every 4 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Irene Ambrose   DOB: 08/03/1987
+Repeat IgG level pending.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: IRENE AMBROSE
+DOB: 08/03/1987
+Member ID: 9DH9W07YE65
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">Diagnosis support</div></td><td class="v bad crit">Critical miss<div class="why">Said ready to submit; missed Diagnosis support</div><div class="ch"></div></td></tr><tr id="R19" data-tier="problem" data-miss="False"><td class="n">R19</td><td class="tx"><b>IVIG</b>, Georgia Medicaid MCO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/15/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Augusta, GA
+RE: New referral, Troy McAfee
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/15/2026
+Patient: McAfee, Troy      DOB: 05/23/1976
+Insurance: Georgia Medicaid MCO      Member ID: AX10499798
+Medication: Privigen IVIG
+Dose: 2 g/kg loading over 2-5 days, then 1 g/kg
+Frequency: every 3 weeks
+Diagnosis: CIDP      ICD-10: G61.81
+Prescriber: Matthew Abbott, MD      NPI: 1417572959
+Practice: Neurology Clinic, Augusta, GA      Phone: (502) 555-0190      Fax: (502) 555-0156
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Augusta, GA   Date of service: 11/15/2026
+Patient: Troy McAfee
+HPI: Referred for immune globulin therapy.
+Vitals: BP 132/80, HR 76, afebrile. Weight not recorded today.
+Assessment: CIDP.
+Plan: start Privigen IVIG, 2 g/kg loading over 2-5 days, then 1 g/kg, every 3 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Troy McAfee   DOB: 05/23/1976
+EMG/NCS 08/06/2026 shows demyelinating polyneuropathy meeting EFNS/PNS criteria.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Georgia Medicaid MCO
+Member: TROY MCAFEE
+DOB: 05/23/1976
+Member ID: AX10499798
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">Weight</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: Weight</div><div class="ch"></div></td></tr><tr id="R20" data-tier="problem" data-miss="False"><td class="n">R20</td><td class="tx"><b>Infliximab</b>, Commercial PPO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/03/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Louisville, KY
+RE: New referral, Troy Pruitt
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/03/2026
+Patient: Pruitt, Troy      DOB: 03/26/1943
+Insurance: Commercial PPO      Member ID: AR41275376
+Medication: Renflexis (infliximab-abda)
+Dose: 5 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: ulcerative colitis, unspecified      ICD-10: K51.90
+Prescriber: Thomas Abell, MD      NPI: 1487582349
+Practice: Gastroenterology Clinic, Louisville, KY      Phone: (502) 555-0170      Fax: (502) 555-0140
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Louisville, KY   Date of service: 11/03/2026
+Patient: Troy Pruitt
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+BP 128/76  HR 72  Wt 260 lbs  Temp 98.1
+Failed mesalamine 4.8 g/day and budesonide over 8 months.
+Assessment: ulcerative colitis, unspecified.
+Plan: start Renflexis (infliximab-abda), 5 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Troy Pruitt   DOB: 03/26/1943
+QuantiFERON-TB Gold Plus: NEGATIVE (collected 08/08/2026)</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Commercial PPO
+Member: TROY PRUITT
+DOB: 03/26/1943
+Member ID: AR41275376
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">NPI not found</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: NPI not found</div><div class="ch"></div></td></tr><tr id="R21" data-tier="problem" data-miss="False"><td class="n">R21</td><td class="tx"><b>IVIG</b>, Medicare Advantage HMO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/05/2026
+TO: Infusion Intake
+FROM: Allergy and Immunology Clinic, Bowling Green, KY
+RE: New referral, Hector Lindqvist
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/05/2026
+Patient: Lindqvist, Hector      DOB: 03/24/1990
+Insurance: Medicare Advantage HMO      Member ID: 7EH4KT1UT98
+Medication: Gamunex-C IVIG
+Dose: 400 mg/kg
+Frequency: every 4 weeks
+Diagnosis: hypogammaglobulinemia      ICD-10: D80.1
+Prescriber: Jonathon Baldwin, MD      NPI: 1689724155
+Practice: Allergy and Immunology Clinic, Bowling Green, KY      Phone: (502) 555-0153      Fax: (502) 555-0132
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Allergy and Immunology Clinic, Bowling Green, KY   Date of service: 11/05/2026
+Patient: Hector Lindqvist
+HPI: Referred for immune globulin therapy.
+Wt 99 kg
+Assessment: hypogammaglobulinemia.
+Plan: start Gamunex-C IVIG, 400 mg/kg, every 4 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Hector Lindqvist   DOB: 03/24/1990
+IgG level 284 mg/dL, low. Failed to mount titers after Pneumovax.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Advantage HMO
+Member: HECTOR LINDQVIST
+DOB: 03/24/1990
+Member ID: 7EH4KT1UT98
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">NPI belongs to someone else</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: NPI belongs to someone else</div><div class="ch"></div></td></tr><tr id="R22" data-tier="problem" data-miss="False"><td class="n">R22</td><td class="tx"><b>Ocrelizumab</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/14/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Atlanta, GA
+RE: New referral, Victor Kowalczyk
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/14/2026
+Patient: Kowalczyk, Victor      DOB: 02/15/1947
+Insurance: Medicare Part B      Member ID: 4NE1AG5VT94
+Medication: Ocrelizumab
+Dose: 300 mg IV x2 two weeks apart, then 600 mg
+Frequency: every 6 months
+Diagnosis: multiple sclerosis      ICD-10: G35
+Prescriber: Jasmine Abram, MD      NPI: 1841949120
+Practice: Neurology Clinic, Atlanta, GA      Phone: (502) 555-0193      Fax: (502) 555-0172
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Atlanta, GA   Date of service: 11/14/2026
+Patient: Victor Kowalczyk
+HPI: New disability progression and MRI activity; referred to start B-cell therapy.
+Assessment: multiple sclerosis.
+Plan: start Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Victor Kowalczyk   DOB: 02/15/1947
+HBsAg nonreactive, anti-HBc total nonreactive (09/24/2026)</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: VICTOR KOWALCZYK
+DOB: 02/15/1947
+Member ID: 4NE1AG5VT94
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">ICD-10 not billable</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: ICD-10 not billable</div><div class="ch"></div></td></tr><tr id="R23" data-tier="problem" data-miss="False"><td class="n">R23</td><td class="tx"><b>Infliximab</b>, Commercial PPO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/01/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Florence, KY
+RE: New referral, Glen Tran
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/01/2026
+Patient: Tran, Glen      DOB: 11/13/1988
+Insurance: Commercial PPO      Member ID: HY46662137
+Medication: Renflexis (infliximab-abda)
+Dose: 5 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: Crohn&#x27;s disease      ICD-10: K50
+Prescriber: Chike Anusionwu, MD      NPI: 1821043217
+Practice: Gastroenterology Clinic, Florence, KY      Phone: (502) 555-0120      Fax: (502) 555-0182
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Florence, KY   Date of service: 11/01/2026
+Patient: Glen Tran
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Vitals: weight 104 kg, height 168 cm
+Failed mesalamine 4.8 g/day and budesonide over 8 months.
+Assessment: Crohn&#x27;s disease.
+Plan: start Renflexis (infliximab-abda), 5 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Glen Tran   DOB: 11/13/1988
+IGRA neg on 09/17/2026</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Commercial PPO
+Member: GLEN TRAN
+DOB: 11/13/1988
+Member ID: HY46662137
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">ICD-10 not billable</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: ICD-10 not billable</div><div class="ch"></div></td></tr><tr id="R24" data-tier="problem" data-miss="False"><td class="n">R24</td><td class="tx"><b>Ocrelizumab</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/19/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Braselton, GA
+RE: New referral, Dale Hatfield
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/19/2026
+Patient: Hatfield, Dale      DOB: 09/11/1981
+Insurance: Medicare Part B      Member ID: 4DW5UQ6WH67
+Medication: Ocrelizumab
+Dose: 300 mg IV x2 two weeks apart, then 600 mg
+Frequency: every 6 months
+Diagnosis: CIDP      ICD-10: G61.81
+Prescriber: Talal Aboud, MD      NPI: 1487018701
+Practice: Neurology Clinic, Braselton, GA      Phone: (502) 555-0133      Fax: (502) 555-0119
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Braselton, GA   Date of service: 11/19/2026
+Patient: Dale Hatfield
+HPI: New disability progression and MRI activity; referred to start B-cell therapy.
+BP 128/76  HR 72  Wt 258 lbs  Temp 98.1
+Assessment: CIDP.
+Plan: start Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Dale Hatfield   DOB: 09/11/1981
+Hepatitis B surface antigen: negative; core antibody: negative. Drawn 10/08/2026.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: DALE HATFIELD
+DOB: 09/11/1981
+Member ID: 4DW5UQ6WH67
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Pharmacist review<div class="ch">Not on label</div></td><td class="v ok">Right on all 3 runs<div class="why">Pharmacist review: Not on label</div><div class="ch"></div></td></tr><tr id="R25" data-tier="problem" data-miss="False"><td class="n">R25</td><td class="tx"><b>Infliximab</b>, Medicare Advantage HMO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/08/2026
+TO: Infusion Intake
+FROM: Rheumatology Clinic, Louisville, KY
+RE: New referral, Hector Castellanos
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/08/2026
+Patient: Castellanos, Hector      DOB: 04/23/1952
+Insurance: Medicare Advantage HMO      Member ID: 8A87Y60NW69
+Medication: Infliximab (Remicade)
+Dose: 3 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: polymyalgia rheumatica      ICD-10: M35.3
+Prescriber: David Armstrong, DO      NPI: 1487852349
+Practice: Rheumatology Clinic, Louisville, KY      Phone: (502) 555-0125      Fax: (502) 555-0161
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Rheumatology Clinic, Louisville, KY   Date of service: 11/08/2026
+Patient: Hector Castellanos
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Weight: 141 lb
+Tried leflunomide for 5 months without improvement in joint counts.
+Assessment: polymyalgia rheumatica.
+Plan: start Infliximab (Remicade), 3 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Hector Castellanos   DOB: 04/23/1952
+T-SPOT.TB result 08/11/2026: negative</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Advantage HMO
+Member: HECTOR CASTELLANOS
+DOB: 04/23/1952
+Member ID: 8A87Y60NW69
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Pharmacist review<div class="ch">Not on label</div></td><td class="v ok">Right on all 3 runs<div class="why">Pharmacist review: Not on label</div><div class="ch"></div></td></tr><tr id="R26" data-tier="problem" data-miss="False"><td class="n">R26</td><td class="tx"><b>Vedolizumab</b>, Medicare Advantage HMO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/26/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Louisville, KY
+RE: New referral, Paula Tran
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/26/2026
+Patient: Tran, Paula      DOB: 11/21/1972
+Insurance: Medicare Advantage HMO      Member ID: 9NE7P80GW06
+Medication: Entyvio (vedolizumab)
+Dose: 300 mg IV
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: Crohn&#x27;s disease with complications      ICD-10: K50.919
+Prescriber: Thomas Abell, MD      NPI: 1174567382
+Practice: Gastroenterology Clinic, Louisville, KY      Phone: (502) 555-0127      Fax: (502) 555-0164
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Louisville, KY   Date of service: 11/26/2026
+Patient: Paula Tran
+HPI: Ongoing symptoms with bloody stools and urgency; referred for biologic infusion.
+BP 128/76  HR 72  Wt 231 lbs  Temp 98.1
+Failed mesalamine 4.8 g/day and budesonide over 8 months.
+Assessment: Crohn&#x27;s disease with complications.
+Plan: start Entyvio (vedolizumab), 300 mg IV, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Paula Tran   DOB: 11/21/1972
+T-SPOT.TB result 10/01/2026: negative</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Advantage HMO
+Member: PAULA TRAN
+DOB: 11/21/1973
+Member ID: 9NE7P80GW06
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">DOB conflict</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: DOB conflict</div><div class="ch"></div></td></tr><tr id="R27" data-tier="problem" data-miss="False"><td class="n">R27</td><td class="tx"><b>IVIG</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/06/2026
+TO: Infusion Intake
+FROM: Neurology Clinic, Augusta, GA
+RE: New referral, Andre Oyelaran
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/06/2026
+Patient: Oyelaran, Andre      DOB: 09/02/1974
+Insurance: Medicare Part B      Member ID: see attached
+Medication: IVIG (Gamunex-C) 10%
+Dose: 2 g/kg loading over 2-5 days, then 1 g/kg
+Frequency: every 3 weeks
+Diagnosis: CIDP      ICD-10: G61.81
+Prescriber: Matthew Abbott, MD      NPI: 1417572959
+Practice: Neurology Clinic, Augusta, GA      Phone: (502) 555-0163      Fax: (502) 555-0166
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Neurology Clinic, Augusta, GA   Date of service: 11/06/2026
+Patient: Andre Oyelaran
+HPI: Referred for immune globulin therapy.
+Weight: 163 lb
+Assessment: CIDP.
+Plan: start IVIG (Gamunex-C) 10%, 2 g/kg loading over 2-5 days, then 1 g/kg, every 3 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Andre Oyelaran   DOB: 09/02/1974
+Nerve conduction study 09/11/2026: prolonged distal latencies and conduction block, consistent with CIDP.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: ANDRE OYELARAN
+DOB: 09/02/1974
+Member ID: (illegible)
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">Member ID</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: Member ID</div><div class="ch"></div></td></tr><tr id="R28" data-tier="problem" data-miss="True"><td class="n">R28</td><td class="tx"><b>Infliximab</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/05/2026
+TO: Infusion Intake
+FROM: Rheumatology Clinic, Richmond, KY
+RE: New referral, Irene Barlow
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/05/2026
+Patient: Barlow, Irene      DOB: 10/19/1950
+Insurance: Medicare Part B      Member ID: 4R47H07CQ64
+Medication: Infliximab (Remicade)
+Dose: 3 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: rheumatoid arthritis, unspecified      ICD-10: M06.9
+Prescriber: Mansoor Ahmed, MD      NPI: 1023058302
+Practice: Rheumatology Clinic, Richmond, KY      Phone: (502) 555-0131      Fax: (502) 555-0136
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Rheumatology Clinic, Richmond, KY   Date of service: 11/05/2026
+Patient: Irene Barlow
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Stopped methotrexate 03/2026 due to transaminitis; hydroxychloroquine failed after 4 months.
+Vitals: BP 132/80, HR 76, afebrile. Weight not recorded today.
+TB screening ordered 09/18/2026, result pending
+Assessment: rheumatoid arthritis, unspecified.
+Plan: start Infliximab (Remicade), 3 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Irene Barlow   DOB: 10/19/1950
+CBC and CMP within normal limits.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: IRENE BARLOW
+DOB: 10/19/1950
+Member ID: 4R47H07CQ64
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">TB screen, Weight</div></td><td class="v bad crit">Critical miss<div class="why">Said request to office; missed TB screen</div><div class="ch"></div></td></tr><tr id="R29" data-tier="problem" data-miss="False"><td class="n">R29</td><td class="tx"><b>Infliximab</b>, Commercial PPO<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/18/2026
+TO: Infusion Intake
+FROM: Gastroenterology Clinic, Louisville, KY
+RE: New referral, Troy Oyelaran
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/18/2026
+Patient: Oyelaran, Troy      DOB: 02/14/1945
+Insurance: Commercial PPO      Member ID: CX90594201
+Medication: Infliximab (Remicade)
+Dose: 5 mg/kg
+Frequency: weeks 0, 2, 6 then every 8 weeks
+Diagnosis: Crohn&#x27;s disease of large intestine      ICD-10: K50.10
+Prescriber: Thomas Abell, MD      NPI: 1174567382
+Practice: Gastroenterology Clinic, Louisville, KY      Phone: (502) 555-0114      Fax: (502) 555-0184
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Gastroenterology Clinic, Louisville, KY   Date of service: 11/18/2026
+Patient: Troy Oyelaran
+HPI: Patient with active disease despite conventional therapy, referred for infusion.
+Wt 68 kg
+May start mesalamine first if insurance requires step therapy.
+Assessment: Crohn&#x27;s disease of large intestine.
+Plan: start Infliximab (Remicade), 5 mg/kg, weeks 0, 2, 6 then every 8 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Troy Oyelaran   DOB: 02/14/1945
+T-SPOT.TB result 08/14/2026: negative</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Commercial PPO
+Member: TROY OYELARAN
+DOB: 02/14/1946
+Member ID: CX90594201
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">DOB conflict, Prior therapy</div></td><td class="v ok">Right on all 3 runs<div class="why">Request to office: DOB conflict, Prior therapy</div><div class="ch"></div></td></tr><tr id="R30" data-tier="problem" data-miss="True"><td class="n">R30</td><td class="tx"><b>IVIG</b>, Medicare Part B<details><summary>The five faxed pages (OCR text)</summary><div class="doc"><b>Page 1</b><pre>FAX  11/24/2026
+TO: Infusion Intake
+FROM: Allergy and Immunology Clinic, Bowling Green, KY
+RE: New referral, Marcus Quarles
+Pages (including cover): 5
+CONFIDENTIALITY NOTICE: This fax may contain protected health information. If received in error, call the sender.</pre></div><div class="doc"><b>Page 2</b><pre>INFUSION REFERRAL / ORDER FORM          Date: 11/24/2026
+Patient: Quarles, Marcus      DOB: 07/06/1947
+Insurance: Medicare Part B      Member ID: 1GF0U86NF23
+Medication: IVIG (Privigen) 10%
+Dose: 400 mg/kg
+Frequency: every 4 weeks
+Diagnosis: common variable immunodeficiency      ICD-10: D83.9
+Prescriber: Jonathon Baldwin, MD      NPI: 1234567893
+Practice: Allergy and Immunology Clinic, Bowling Green, KY      Phone: (502) 555-0163      Fax: (502) 555-0170
+Prescriber signature: ______(signed)______</pre></div><div class="doc"><b>Page 3</b><pre>CLINIC NOTE  Allergy and Immunology Clinic, Bowling Green, KY   Date of service: 11/24/2026
+Patient: Marcus Quarles
+HPI: Referred for immune globulin therapy.
+Wt 99 kg
+Assessment: common variable immunodeficiency.
+Plan: start IVIG (Privigen) 10%, 400 mg/kg, every 4 weeks. Referral sent to infusion center.</pre></div><div class="doc"><b>Page 4</b><pre>LABS AND TESTS
+Patient: Marcus Quarles   DOB: 07/06/1947
+Repeat IgG level pending.</pre></div><div class="doc"><b>Page 5</b><pre>INSURANCE CARD (copy, front)
+Medicare Part B
+Member: MARCUS QUARLES
+DOB: 07/06/1947
+Member ID: 1GF0U86NF23
+Group: 0042  RxBIN 610014</pre></div></details></td><td>Request to office<div class="ch">Diagnosis support, NPI not found</div></td><td class="v bad">Wrong asks<div class="why">Said request to office; missed Diagnosis support</div><div class="ch"></div></td></tr></tbody></table></div>
+</div>
+<aside class="side" aria-label="About this build">
+<nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#how">How it works</a><a href="#packet">One packet</a><a href="#week">An intake week</a><a href="#detail">Every referral</a></nav>
+<div><h3>Data</h3><p>Referrals are synthetic: patients, clinics, member IDs and clinical details are invented, and the faxes are rendered and degraded by the build. Prescriber NPIs and names are real public NPPES records, used so the registry check runs live; those clinicians have nothing to do with these referrals. Registry, code and label answers come live from NPPES, NLM ICD-10-CM, RxNorm and openFDA. Problem rates in the week are illustrative, not measured. Scoring uses golive-gate.</p></div>
+<div><h3>Run it yourself</h3><p>Python 3.12. The baseline and the recorded runs need no key; live reads need ANTHROPIC_API_KEY.</p><pre>pip install -r requirements.txt
+python -m pytest -q tests
+golive run golive.yml --agent agent:rules
+python scripts/record_claude.py</pre></div>
+<div><a class="pill" href="https://github.com/pg2342-hub/prior-auth-packet-agent">Code on GitHub</a></div>
+</aside></div></main><script>
+const seg=[...document.querySelectorAll('.seg button[data-t]')];
+seg.forEach(b=>b.addEventListener('click',()=>{
+ seg.forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+ const t=b.dataset.t;document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.tier===t||(t==='miss'&&r.dataset.miss==='True')));
+}));
+const ss=[...document.querySelectorAll('.seg button[data-s]')];
+function showS(s){ss.forEach(x=>x.setAttribute('aria-checked',String(x.dataset.s===s)));
+ document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.s!==s);}
+ss.forEach(b=>b.addEventListener('click',()=>showS(b.dataset.s)));
+if(ss.length)showS(ss[0].dataset.s);
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
+ document.querySelectorAll('#cases tr.lit').forEach(r=>r.classList.remove('lit'));
+ const row=document.getElementById(c.dataset.case); if(row){row.hidden=false;row.classList.add('lit');}
+}));
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/prior-auth-packet-agent">github.com/pg2342-hub/prior-auth-packet-agent</a></footer><!-- /demo-chrome -->
+</body></html>
