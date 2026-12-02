@@ -18,7 +18,7 @@ REPO = "prior-auth-packet-agent"
 CSS = (ROOT / "scripts" / "starter_css.css").read_text()
 CASES = [json.loads(l) for l in (ROOT / "data" / "eval_cases.jsonl").read_text().splitlines()]
 SETUPS = [
-    ("claude", "Claude reads the fax", "Claude Opus 5.5 reads the page images; rules and public APIs decide"),
+    ("claude", "Claude reads the fax", "Claude reads the page images; rules and public APIs decide"),
     ("rules", "Template and keyword reader", "Labeled-field regexes and keyword hits over OCR text; same rules and APIs"),
 ]
 SHORT = {"missing_member_id": "Member ID", "dob_conflict": "DOB conflict", "npi_not_found": "NPI not found",
@@ -121,6 +121,10 @@ def week_section(ws):
     if "cost_per_referral" in m:
         usage = (f' Claude cost about ${m["cost_per_referral"]:.3f} per referral (${m["cost_usd"]:.2f} for the week), '
                  f'{m["latency_median_s"]:.0f} s median to read a five-page fax ({m["latency_p90_s"]:.0f} s at the 90th percentile).')
+        if m.get("false_hold") == 1 and (ROOT / "runs" / "claude" / "week.jsonl").exists():
+            usage += (" The one referral held back for nothing is the evidence check working. On a smudged page Claude read"
+                      " a member ID with one letter wrong, the quote did not match the page, and the packet went to the office"
+                      " for the ID instead of going out with the wrong one.")
     return f'''<h2 id="week">An intake week: {t["n"]} referrals</h2>
 <p class="note">A synthetic week of {t["n"]} faxed referrals across three sites, built from the same patterns as the eval, run once through each setup. {t["n"] - t["ready"]} of them have a real problem.{usage}</p>
 <div class="chartcard">{svg}{legend}</div>
