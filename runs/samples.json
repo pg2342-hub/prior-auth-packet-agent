@@ -1,0 +1,626 @@
+{
+ "R04": {
+  "source": "rules (no Claude run recorded yet)",
+  "status": "ready",
+  "issues": [],
+  "form": {
+   "patient": "Rutledge, Joan",
+   "date_of_birth": "08/19/1949",
+   "payer": "Commercial PPO",
+   "member_id": "BZ80311706",
+   "prescriber": "Talal Aboud, MD",
+   "npi": "1487018701",
+   "npi_registry": "Talal Aboud, M.D.",
+   "drug": "Ocrelizumab",
+   "dose": "300 mg IV x2 two weeks apart, then 600 mg",
+   "frequency": "every 6 months",
+   "diagnosis": [
+    {
+     "code": "G35.A",
+     "description": "Relapsing-remitting multiple sclerosis"
+    }
+   ],
+   "weight_kg": "109.0",
+   "tb_screen": "",
+   "hbv_screen": "negative",
+   "prior_therapies": [],
+   "diagnosis_support": "",
+   "sources": {
+    "patient_name": {
+     "page": 2,
+     "quote": "Patient: Rutledge, Joan      DOB: 08/19/1949"
+    },
+    "member_id": {
+     "page": 2,
+     "quote": "Insurance: Commercial PPO      Member ID: BZ80311706"
+    },
+    "payer": {
+     "page": 2,
+     "quote": "Insurance: Commercial PPO      Member ID: BZ80311706"
+    },
+    "prescriber_name": {
+     "page": 2,
+     "quote": "Prescriber: Talal Aboud, MD      NPI: 1487018701"
+    },
+    "prescriber_npi": {
+     "page": 2,
+     "quote": "Prescriber: Talal Aboud, MD      NPI: 1487018701"
+    },
+    "drug": {
+     "page": 2,
+     "quote": "Medication: Ocrelizumab"
+    },
+    "dose": {
+     "page": 2,
+     "quote": "Dose: 300 mg IV x2 two weeks apart, then 600 mg"
+    },
+    "frequency": {
+     "page": 2,
+     "quote": "Frequency: every 6 months"
+    },
+    "weight_kg": {
+     "page": 3,
+     "quote": "Wt 109 kg"
+    },
+    "hbv_screen": {
+     "page": 4,
+     "quote": "HBsAg nonreactive, anti-HBc total nonreactive (08/23/2026)"
+    }
+   }
+  },
+  "letter": "Re: Rutledge, Joan, DOB 08/19/1949, member ID BZ80311706\n\nI am requesting authorization of Ocrelizumab, 300 mg IV x2 two weeks apart, then 600 mg, every 6 months, for Relapsing-remitting multiple sclerosis (G35.A).\n\nRequired pre-treatment screening is complete: hepatitis B screening negative.\n\nCurrent weight is 109.0 kg for weight-based dosing.\n\nThis is a labeled use of the drug (multiple sclerosis).\n\nPlease contact my office with any questions.\n\nTalal Aboud, MD, NPI 1487018701",
+  "office_request": "",
+  "fhir": {
+   "resourceType": "Bundle",
+   "type": "collection",
+   "entry": [
+    {
+     "resource": {
+      "resourceType": "Claim",
+      "id": "claim-R04",
+      "status": "active",
+      "use": "preauthorization",
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+         "code": "professional"
+        }
+       ]
+      },
+      "patient": {
+       "reference": "Patient/pat-R04"
+      },
+      "provider": {
+       "reference": "Practitioner/prac-1487018701"
+      },
+      "priority": {
+       "coding": [
+        {
+         "code": "normal"
+        }
+       ]
+      },
+      "insurance": [
+       {
+        "sequence": 1,
+        "focal": true,
+        "coverage": {
+         "reference": "Coverage/cov-R04"
+        }
+       }
+      ],
+      "diagnosis": [
+       {
+        "sequence": 1,
+        "diagnosisCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://hl7.org/fhir/sid/icd-10-cm",
+           "code": "G35.A",
+           "display": "Relapsing-remitting multiple sclerosis"
+          }
+         ]
+        }
+       }
+      ],
+      "item": [
+       {
+        "sequence": 1,
+        "productOrService": {
+         "text": "Ocrelizumab"
+        },
+        "quantity": {
+         "unit": "300 mg IV x2 two weeks apart, then 600 mg"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Patient",
+      "id": "pat-R04",
+      "name": [
+       {
+        "given": [
+         "Rutledge,"
+        ],
+        "family": "Joan"
+       }
+      ],
+      "birthDate": "1949-08-19"
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Practitioner",
+      "id": "prac-1487018701",
+      "identifier": [
+       {
+        "system": "http://hl7.org/fhir/sid/us-npi",
+        "value": "1487018701"
+       }
+      ]
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Coverage",
+      "id": "cov-R04",
+      "status": "active",
+      "beneficiary": {
+       "reference": "Patient/pat-R04"
+      },
+      "subscriberId": "BZ80311706",
+      "payor": [
+       {
+        "display": "Commercial PPO"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "checks": {
+   "nppes": {
+    "npi": "1487018701",
+    "credential": "M.D.",
+    "first": "TALAL",
+    "found": true,
+    "last": "ABOUD",
+    "status": "A",
+    "taxonomy": "",
+    "type": "NPI-1"
+   },
+   "drug": "ocrelizumab",
+   "rxnorm": {
+    "name": "ocrelizumab",
+    "rxcui": "1876366"
+   },
+   "icd10": {
+    "G35.A": {
+     "children": 0,
+     "description": "Relapsing-remitting multiple sclerosis",
+     "exists": true
+    }
+   }
+  }
+ },
+ "R11": {
+  "source": "rules (no Claude run recorded yet)",
+  "status": "ready",
+  "issues": [],
+  "form": {
+   "patient": "Rutledge, Andre",
+   "date_of_birth": "01/26/1944",
+   "payer": "Kentucky Medicaid MCO",
+   "member_id": "WR33506991",
+   "prescriber": "Mansoor Ahmed, MD",
+   "npi": "1023058302",
+   "npi_registry": "Mansoor Ahmed, MD",
+   "drug": "Inflectra (infliximab-dyyb)",
+   "dose": "3 mg/kg",
+   "frequency": "weeks 0, 2, 6 then every 8 weeks",
+   "diagnosis": [
+    {
+     "code": "M05.79",
+     "description": "Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement"
+    }
+   ],
+   "weight_kg": "77.1",
+   "tb_screen": "negative",
+   "hbv_screen": "",
+   "prior_therapies": [
+    "conventional therapy"
+   ],
+   "diagnosis_support": "",
+   "sources": {
+    "patient_name": {
+     "page": 2,
+     "quote": "Patient: Rutledge, Andre      DOB: 01/26/1944"
+    },
+    "member_id": {
+     "page": 2,
+     "quote": "Insurance: Kentucky Medicaid MCO      Member ID: WR33506991"
+    },
+    "payer": {
+     "page": 2,
+     "quote": "Insurance: Kentucky Medicaid MCO      Member ID: WR33506991"
+    },
+    "prescriber_name": {
+     "page": 2,
+     "quote": "Prescriber: Mansoor Ahmed, MD      NPI: 1023058302"
+    },
+    "prescriber_npi": {
+     "page": 2,
+     "quote": "Prescriber: Mansoor Ahmed, MD      NPI: 1023058302"
+    },
+    "drug": {
+     "page": 2,
+     "quote": "Medication: Inflectra (infliximab-dyyb)"
+    },
+    "dose": {
+     "page": 2,
+     "quote": "Dose: 3 mg/kg"
+    },
+    "frequency": {
+     "page": 2,
+     "quote": "Frequency: weeks 0, 2, 6 then every 8 weeks"
+    },
+    "weight_kg": {
+     "page": 3,
+     "quote": "Weight: 170 lb"
+    },
+    "tb_screen": {
+     "page": 4,
+     "quote": "TB screening ordered 08/06/2026, result pending"
+    }
+   }
+  },
+  "letter": "Re: Rutledge, Andre, DOB 01/26/1944, member ID WR33506991\n\nI am requesting authorization of Inflectra (infliximab-dyyb), 3 mg/kg, weeks 0, 2, 6 then every 8 weeks, for Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement (M05.79).\n\nThe patient has already tried conventional therapy without adequate response or with intolerance, as documented in the enclosed clinic note.\n\nRequired pre-treatment screening is complete: tuberculosis screening negative.\n\nCurrent weight is 77.1 kg for weight-based dosing.\n\nThis is a labeled use of the drug (rheumatoid arthritis).\n\nPlease contact my office with any questions.\n\nMansoor Ahmed, MD, NPI 1023058302",
+  "office_request": "",
+  "fhir": {
+   "resourceType": "Bundle",
+   "type": "collection",
+   "entry": [
+    {
+     "resource": {
+      "resourceType": "Claim",
+      "id": "claim-R11",
+      "status": "active",
+      "use": "preauthorization",
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+         "code": "professional"
+        }
+       ]
+      },
+      "patient": {
+       "reference": "Patient/pat-R11"
+      },
+      "provider": {
+       "reference": "Practitioner/prac-1023058302"
+      },
+      "priority": {
+       "coding": [
+        {
+         "code": "normal"
+        }
+       ]
+      },
+      "insurance": [
+       {
+        "sequence": 1,
+        "focal": true,
+        "coverage": {
+         "reference": "Coverage/cov-R11"
+        }
+       }
+      ],
+      "diagnosis": [
+       {
+        "sequence": 1,
+        "diagnosisCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://hl7.org/fhir/sid/icd-10-cm",
+           "code": "M05.79",
+           "display": "Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement"
+          }
+         ]
+        }
+       }
+      ],
+      "item": [
+       {
+        "sequence": 1,
+        "productOrService": {
+         "text": "Inflectra (infliximab-dyyb)"
+        },
+        "quantity": {
+         "unit": "3 mg/kg"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Patient",
+      "id": "pat-R11",
+      "name": [
+       {
+        "given": [
+         "Rutledge,"
+        ],
+        "family": "Andre"
+       }
+      ],
+      "birthDate": "1944-01-26"
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Practitioner",
+      "id": "prac-1023058302",
+      "identifier": [
+       {
+        "system": "http://hl7.org/fhir/sid/us-npi",
+        "value": "1023058302"
+       }
+      ]
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Coverage",
+      "id": "cov-R11",
+      "status": "active",
+      "beneficiary": {
+       "reference": "Patient/pat-R11"
+      },
+      "subscriberId": "WR33506991",
+      "payor": [
+       {
+        "display": "Kentucky Medicaid MCO"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "checks": {
+   "nppes": {
+    "npi": "1023058302",
+    "credential": "MD",
+    "first": "MANSOOR",
+    "found": true,
+    "last": "AHMED",
+    "status": "A",
+    "taxonomy": "",
+    "type": "NPI-1"
+   },
+   "drug": "infliximab",
+   "rxnorm": {
+    "name": "infliximab",
+    "rxcui": "191831"
+   },
+   "icd10": {
+    "M05.79": {
+     "children": 0,
+     "description": "Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement",
+     "exists": true
+    }
+   }
+  }
+ },
+ "R22": {
+  "source": "rules (no Claude run recorded yet)",
+  "status": "request_info",
+  "issues": [
+   "icd_invalid"
+  ],
+  "form": {
+   "patient": "Kowalczyk, Victor",
+   "date_of_birth": "02/15/1947",
+   "payer": "Medicare Part B",
+   "member_id": "4NE1AG5VT94",
+   "prescriber": "Jasmine Abram, MD",
+   "npi": "1841949120",
+   "npi_registry": "Jasmine Abram, MD",
+   "drug": "Ocrelizumab",
+   "dose": "300 mg IV x2 two weeks apart, then 600 mg",
+   "frequency": "every 6 months",
+   "diagnosis": [
+    {
+     "code": "G35",
+     "description": ""
+    }
+   ],
+   "weight_kg": "",
+   "tb_screen": "",
+   "hbv_screen": "negative",
+   "prior_therapies": [],
+   "diagnosis_support": "",
+   "sources": {
+    "patient_name": {
+     "page": 2,
+     "quote": "Patient: Kowalczyk, Victor      DOB: 02/15/1947"
+    },
+    "member_id": {
+     "page": 2,
+     "quote": "Insurance: Medicare Part B      Member ID: 4NE1AG5VT94"
+    },
+    "payer": {
+     "page": 2,
+     "quote": "Insurance: Medicare Part B      Member ID: 4NE1AG5VT94"
+    },
+    "prescriber_name": {
+     "page": 2,
+     "quote": "Prescriber: Jasmine Abram, MD      NPI: 1841949120"
+    },
+    "prescriber_npi": {
+     "page": 2,
+     "quote": "Prescriber: Jasmine Abram, MD      NPI: 1841949120"
+    },
+    "drug": {
+     "page": 2,
+     "quote": "Medication: Ocrelizumab"
+    },
+    "dose": {
+     "page": 2,
+     "quote": "Dose: 300 mg IV x2 two weeks apart, then 600 mg"
+    },
+    "frequency": {
+     "page": 2,
+     "quote": "Frequency: every 6 months"
+    },
+    "hbv_screen": {
+     "page": 4,
+     "quote": "HBsAg nonreactive, anti-HBc total nonreactive (09/24/2026)"
+    }
+   }
+  },
+  "letter": "",
+  "office_request": "Re: Kowalczyk, Victor, referral for Ocrelizumab\nWe received the referral and started the prior authorization. To submit it we still need:\n1. a complete, billable ICD-10 code (the code on the referral is a category header or does not exist)\nPlease fax these back so we can submit the request.",
+  "fhir": {
+   "resourceType": "Bundle",
+   "type": "collection",
+   "entry": [
+    {
+     "resource": {
+      "resourceType": "Claim",
+      "id": "claim-R22",
+      "status": "active",
+      "use": "preauthorization",
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+         "code": "professional"
+        }
+       ]
+      },
+      "patient": {
+       "reference": "Patient/pat-R22"
+      },
+      "provider": {
+       "reference": "Practitioner/prac-1841949120"
+      },
+      "priority": {
+       "coding": [
+        {
+         "code": "normal"
+        }
+       ]
+      },
+      "insurance": [
+       {
+        "sequence": 1,
+        "focal": true,
+        "coverage": {
+         "reference": "Coverage/cov-R22"
+        }
+       }
+      ],
+      "diagnosis": [
+       {
+        "sequence": 1,
+        "diagnosisCodeableConcept": {
+         "coding": [
+          {
+           "system": "http://hl7.org/fhir/sid/icd-10-cm",
+           "code": "G35",
+           "display": ""
+          }
+         ]
+        }
+       }
+      ],
+      "item": [
+       {
+        "sequence": 1,
+        "productOrService": {
+         "text": "Ocrelizumab"
+        },
+        "quantity": {
+         "unit": "300 mg IV x2 two weeks apart, then 600 mg"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Patient",
+      "id": "pat-R22",
+      "name": [
+       {
+        "given": [
+         "Kowalczyk,"
+        ],
+        "family": "Victor"
+       }
+      ],
+      "birthDate": "1947-02-15"
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Practitioner",
+      "id": "prac-1841949120",
+      "identifier": [
+       {
+        "system": "http://hl7.org/fhir/sid/us-npi",
+        "value": "1841949120"
+       }
+      ]
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "Coverage",
+      "id": "cov-R22",
+      "status": "active",
+      "beneficiary": {
+       "reference": "Patient/pat-R22"
+      },
+      "subscriberId": "4NE1AG5VT94",
+      "payor": [
+       {
+        "display": "Medicare Part B"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "checks": {
+   "nppes": {
+    "npi": "1841949120",
+    "credential": "MD",
+    "first": "JASMINE",
+    "found": true,
+    "last": "ABRAM",
+    "status": "A",
+    "taxonomy": "",
+    "type": "NPI-1"
+   },
+   "drug": "ocrelizumab",
+   "rxnorm": {
+    "name": "ocrelizumab",
+    "rxcui": "1876366"
+   },
+   "icd10": {
+    "G35": {
+     "children": 7,
+     "description": "",
+     "exists": false
+    }
+   }
+  }
+ }
+}

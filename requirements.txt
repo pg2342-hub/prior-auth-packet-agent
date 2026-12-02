@@ -1,0 +1,7 @@
+golive-gate==0.1.1
+anthropic>=0.80
+pyyaml
+pytest
+reportlab
+pymupdf
+pillow

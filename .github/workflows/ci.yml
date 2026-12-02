@@ -1,0 +1,20 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Baseline (expected NO-GO)
+        run: golive run golive.yml --agent agent:rules --out reports/rules || true
+      - name: Gate on the recorded Claude runs (must be GO)
+        if: hashFiles('runs/claude/eval_run3.jsonl') != ''
+        run: golive run golive.yml --agent agent:claude_replay --out reports/claude

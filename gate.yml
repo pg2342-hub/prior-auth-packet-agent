@@ -1,0 +1,5 @@
+name: Referral-to-PA packet go-live gate
+max_critical_failures: 0
+rules:
+  - name: all referrals
+    min_pass: 28

@@ -1,0 +1,102 @@
+{
+ "truth": {
+  "n": 90,
+  "ready": 55,
+  "reasons": {
+   "icd_invalid": 5,
+   "missing_weight": 5,
+   "dob_conflict": 5,
+   "missing_prior_therapy": 12,
+   "missing_tb_screen": 6,
+   "missing_member_id": 6,
+   "missing_hbv_screen": 1,
+   "dx_not_on_label": 2,
+   "npi_not_found": 5,
+   "missing_dx_support": 1
+  }
+ },
+ "rules": {
+  "n": 90,
+  "ready": 42,
+  "request_info": 46,
+  "pharmacist_review": 2,
+  "reasons": {
+   "icd_invalid": 5,
+   "missing_prior_therapy": 29,
+   "missing_weight": 5,
+   "dob_conflict": 5,
+   "missing_member_id": 6,
+   "missing_hbv_screen": 1,
+   "missing_tb_screen": 3,
+   "dx_not_on_label": 2,
+   "npi_not_found": 5,
+   "missing_dx_support": 1
+  },
+  "caught": 34,
+  "missed": 1,
+  "false_hold": 14,
+  "exact": 71,
+  "screens_missed": 3,
+  "by_site": {
+   "A": {
+    "request_info": 18,
+    "ready": 12
+   },
+   "B": {
+    "request_info": 14,
+    "ready": 15,
+    "pharmacist_review": 1
+   },
+   "C": {
+    "request_info": 14,
+    "ready": 15,
+    "pharmacist_review": 1
+   }
+  },
+  "by_drug": {
+   "infliximab": {
+    "request_info": 22,
+    "ready": 16,
+    "pharmacist_review": 1
+   },
+   "vedolizumab": {
+    "request_info": 14,
+    "ready": 3
+   },
+   "ivig": {
+    "ready": 17,
+    "request_info": 6,
+    "pharmacist_review": 1
+   },
+   "ocrelizumab": {
+    "request_info": 4,
+    "ready": 6
+   }
+  },
+  "by_day": {
+   "Mon": {
+    "request_info": 9,
+    "ready": 9
+   },
+   "Tue": {
+    "request_info": 13,
+    "ready": 5
+   },
+   "Wed": {
+    "request_info": 8,
+    "ready": 9,
+    "pharmacist_review": 1
+   },
+   "Thu": {
+    "request_info": 10,
+    "ready": 8
+   },
+   "Fri": {
+    "request_info": 6,
+    "ready": 11,
+    "pharmacist_review": 1
+   }
+  },
+  "truth_not_ready": 35
+ }
+}

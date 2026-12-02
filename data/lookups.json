@@ -1,0 +1,225 @@
+{
+ "_note": "Seed values copied from manual API reads on 2026-12-01. scripts/refresh_lookups.py replaces this file with live answers.",
+ "icd:D80.1": {
+  "children": 0,
+  "description": "Nonfamilial hypogammaglobulinemia",
+  "exists": true
+ },
+ "icd:D83.9": {
+  "children": 0,
+  "description": "Common variable immunodeficiency, unspecified",
+  "exists": true
+ },
+ "icd:G35": {
+  "children": 7,
+  "description": "",
+  "exists": false
+ },
+ "icd:G35.A": {
+  "children": 0,
+  "description": "Relapsing-remitting multiple sclerosis",
+  "exists": true
+ },
+ "icd:G35.B0": {
+  "children": 0,
+  "description": "Primary progressive multiple sclerosis, unspecified",
+  "exists": true
+ },
+ "icd:G35.D": {
+  "children": 0,
+  "description": "Multiple sclerosis, unspecified",
+  "exists": true
+ },
+ "icd:G61.81": {
+  "children": 0,
+  "description": "Chronic inflammatory demyelinating polyneuritis",
+  "exists": true
+ },
+ "icd:K50": {
+  "children": 7,
+  "description": "",
+  "exists": false
+ },
+ "icd:K50.10": {
+  "children": 0,
+  "description": "Crohn's disease of large intestine without complications",
+  "exists": true
+ },
+ "icd:K50.90": {
+  "children": 0,
+  "description": "Crohn's disease, unspecified, without complications",
+  "exists": true
+ },
+ "icd:K50.919": {
+  "children": 0,
+  "description": "Crohn's disease, unspecified, with unspecified complications",
+  "exists": true
+ },
+ "icd:K51": {
+  "children": 7,
+  "description": "",
+  "exists": false
+ },
+ "icd:K51.90": {
+  "children": 0,
+  "description": "Ulcerative colitis, unspecified, without complications",
+  "exists": true
+ },
+ "icd:K58.9": {
+  "children": 0,
+  "description": "Irritable bowel syndrome without diarrhea",
+  "exists": true
+ },
+ "icd:M05.79": {
+  "children": 0,
+  "description": "Rheumatoid arthritis with rheumatoid factor of multiple sites without organ or systems involvement",
+  "exists": true
+ },
+ "icd:M06": {
+  "children": 7,
+  "description": "",
+  "exists": false
+ },
+ "icd:M06.09": {
+  "children": 0,
+  "description": "Rheumatoid arthritis without rheumatoid factor, multiple sites",
+  "exists": true
+ },
+ "icd:M06.9": {
+  "children": 0,
+  "description": "Rheumatoid arthritis, unspecified",
+  "exists": true
+ },
+ "icd:M35.3": {
+  "children": 0,
+  "description": "Polymyalgia rheumatica",
+  "exists": true
+ },
+ "nppes:1023058302": {
+  "credential": "MD",
+  "first": "MANSOOR",
+  "found": true,
+  "last": "AHMED",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1154577336": {
+  "credential": "M.D.",
+  "first": "AVINASH",
+  "found": true,
+  "last": "ARAVANTAGI",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1174567382": {
+  "credential": "MD",
+  "first": "THOMAS",
+  "found": true,
+  "last": "ABELL",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1234567893": {
+  "found": false
+ },
+ "nppes:1417572959": {
+  "credential": "MD",
+  "first": "MATTHEW",
+  "found": true,
+  "last": "ABBOTT",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1457466849": {
+  "credential": "M.D.",
+  "first": "JONATHON",
+  "found": true,
+  "last": "BALDWIN",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1487018701": {
+  "credential": "M.D.",
+  "first": "TALAL",
+  "found": true,
+  "last": "ABOUD",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1487852349": {
+  "credential": "D.O.",
+  "first": "DAVID",
+  "found": true,
+  "last": "ARMSTRONG",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1689724155": {
+  "credential": "M.D.",
+  "first": "RAJIV",
+  "found": true,
+  "last": "ARORA",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1730633173": {
+  "credential": "MD",
+  "first": "REEM",
+  "found": true,
+  "last": "ALKILANY",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1821043217": {
+  "credential": "MD",
+  "first": "CHIKE",
+  "found": true,
+  "last": "ANUSIONWU",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1841949120": {
+  "credential": "MD",
+  "first": "JASMINE",
+  "found": true,
+  "last": "ABRAM",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "nppes:1982658902": {
+  "credential": "M.D.",
+  "first": "SYED",
+  "found": true,
+  "last": "ABBAS",
+  "status": "A",
+  "taxonomy": "",
+  "type": "NPI-1"
+ },
+ "rxnorm:immune globulin": {
+  "name": "immune globulin",
+  "rxcui": "1426680"
+ },
+ "rxnorm:infliximab": {
+  "name": "infliximab",
+  "rxcui": "191831"
+ },
+ "rxnorm:ocrelizumab": {
+  "name": "ocrelizumab",
+  "rxcui": "1876366"
+ },
+ "rxnorm:vedolizumab": {
+  "name": "vedolizumab",
+  "rxcui": "1538097"
+ }
+}

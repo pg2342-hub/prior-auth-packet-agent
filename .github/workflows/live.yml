@@ -1,0 +1,48 @@
+name: live runs
+on:
+  workflow_dispatch:
+    inputs:
+      skip_claude:
+        description: "Refresh the public API lookups only"
+        type: boolean
+        default: false
+      skip_week:
+        description: "Skip the 90-referral week (eval runs only)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 9 * * 1"   # weekly label and registry re-check
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Refresh lookups from NPPES, NLM ICD-10-CM, RxNorm and openFDA
+        run: python scripts/refresh_lookups.py
+      - name: Record live Claude reads of the faxed referrals
+        if: github.event_name == 'workflow_dispatch' && !inputs.skip_claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
+          python scripts/record_claude.py ${{ inputs.skip_week && '--skip-week' || '' }}
+      - name: Grade and rebuild the demo
+        run: |
+          python -m pytest -q tests
+          golive run golive.yml --agent agent:rules --out reports/rules || true
+          if [ -f runs/claude/eval_run3.jsonl ]; then golive run golive.yml --agent agent:claude_replay --out reports/claude || true; fi
+          python scripts/score_week.py
+          python scripts/build_demo.py
+      - name: Commit the results
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add data/lookups.json data/label_check.json runs reports docs
+          git commit -m "Record live lookups and Claude runs, rebuild the demo" || echo "nothing to commit"
+          git push
