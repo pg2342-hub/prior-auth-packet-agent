@@ -32,21 +32,39 @@ def quote_on_page(quote: str, page_text: str) -> bool:
     return SequenceMatcher(None, window, q, autojunk=False).ratio() >= 0.9
 
 
+# identifiers must match the page exactly: a one-character misread of a member ID or NPI is a denial, not a typo
+EXACT = {"member_id", "prescriber_npi", "icd10", "dob"}
+# a screen or test result only counts when it is done; the quote itself must not say it is still to come
+RESULTS = {"tb_screen", "hbv_screen", "dx_support"}
+NOT_DONE = re.compile(r"\b(pending|ordered|to be (drawn|done|obtained)|scheduled|planned|will (order|obtain|draw|check))\b", re.I)
+
+
+def _alnum(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
 def guard(fields: dict, pages: list[str]) -> tuple[dict, list[str]]:
     """Drop any field whose quote is not on its page. Returns (kept fields, names of dropped fields)."""
     kept, dropped = {}, []
 
-    def ok(f):
-        return f and 1 <= int(f.get("page", 0)) <= len(pages) and quote_on_page(f.get("quote", ""), pages[int(f["page"]) - 1])
+    def ok(f, k):
+        if not f or not 1 <= int(f.get("page", 0)) <= len(pages):
+            return False
+        quote, page = f.get("quote", ""), pages[int(f["page"]) - 1]
+        if k in EXACT:
+            return bool(_alnum(f.get("value", ""))) and _alnum(f["value"]) in _alnum(quote) and _norm(quote) in _norm(page)
+        if k in RESULTS and NOT_DONE.search(quote):
+            return False
+        return quote_on_page(quote, page)
 
     for k, v in fields.items():
         if isinstance(v, list):
-            good = [x for x in v if ok(x)]
+            good = [x for x in v if ok(x, k)]
             dropped += [k] * (len(v) - len(good))
             kept[k] = good
         elif v is None:
             kept[k] = None
-        elif ok(v):
+        elif ok(v, k):
             kept[k] = v
         else:
             kept[k], _ = None, dropped.append(k)

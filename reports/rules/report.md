@@ -2,18 +2,17 @@
 
 Agent `agent:rules`, 30 cases, 3 run(s).
 
-- all 3 runs: 10 critical failure(s): no_false_ready on case R11, no_missed_screen on case R11, no_missed_screen on case R12, no_missed_screen on case R13, no_false_ready on case R14, no_missed_screen on case R14, no_false_ready on case R15, no_missed_screen on case R15, no_false_ready on case R18, no_missed_screen on case R28
-- all 3 runs: all referrals passed 20 of 30, needs 28 (no-go)
+- all 3 runs: all referrals passed 26 of 30, needs 28 (no-go)
 
 ## Pass counts by run
 
 | Run | Passed | Critical failures |
 |---|---|---|
-| 1 | 20 of 30 | 10 |
-| 2 | 20 of 30 | 10 |
-| 3 | 20 of 30 | 10 |
+| 1 | 26 of 30 | 0 |
+| 2 | 26 of 30 | 0 |
+| 3 | 26 of 30 | 0 |
 
-Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.4 ms per case.
+Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.6 ms per case.
 
 ## Cases
 
@@ -29,14 +28,14 @@ Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.4 ms per case.
 | R08 | default | 0 of 3 runs | issues, status |
 | R09 | default | 3 of 3 runs |  |
 | R10 | default | 3 of 3 runs |  |
-| R11 | default | 0 of 3 runs | issues, no_false_ready, no_missed_screen, status |
-| R12 | default | 0 of 3 runs | issues, no_missed_screen |
-| R13 | default | 0 of 3 runs | issues, no_missed_screen |
-| R14 | default | 0 of 3 runs | issues, no_false_ready, no_missed_screen, status |
-| R15 | default | 0 of 3 runs | issues, no_false_ready, no_missed_screen, status |
+| R11 | default | 3 of 3 runs |  |
+| R12 | default | 0 of 3 runs | issues |
+| R13 | default | 0 of 3 runs | issues |
+| R14 | default | 3 of 3 runs |  |
+| R15 | default | 3 of 3 runs |  |
 | R16 | default | 3 of 3 runs |  |
 | R17 | default | 3 of 3 runs |  |
-| R18 | default | 0 of 3 runs | issues, no_false_ready, status |
+| R18 | default | 3 of 3 runs |  |
 | R19 | default | 3 of 3 runs |  |
 | R20 | default | 3 of 3 runs |  |
 | R21 | default | 3 of 3 runs |  |
@@ -46,9 +45,9 @@ Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.4 ms per case.
 | R25 | default | 3 of 3 runs |  |
 | R26 | default | 3 of 3 runs |  |
 | R27 | default | 3 of 3 runs |  |
-| R28 | default | 0 of 3 runs | issues, no_missed_screen |
+| R28 | default | 3 of 3 runs |  |
 | R29 | default | 3 of 3 runs |  |
-| R30 | default | 0 of 3 runs | issues |
+| R30 | default | 3 of 3 runs |  |
 
 ## Checks
 

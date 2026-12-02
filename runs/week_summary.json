@@ -17,34 +17,34 @@
  },
  "rules": {
   "n": 90,
-  "ready": 42,
-  "request_info": 46,
+  "ready": 41,
+  "request_info": 47,
   "pharmacist_review": 2,
   "reasons": {
    "icd_invalid": 5,
    "missing_prior_therapy": 29,
    "missing_weight": 5,
    "dob_conflict": 5,
+   "missing_tb_screen": 6,
    "missing_member_id": 6,
    "missing_hbv_screen": 1,
-   "missing_tb_screen": 3,
    "dx_not_on_label": 2,
    "npi_not_found": 5,
    "missing_dx_support": 1
   },
-  "caught": 34,
-  "missed": 1,
+  "caught": 35,
+  "missed": 0,
   "false_hold": 14,
-  "exact": 71,
-  "screens_missed": 3,
+  "exact": 73,
+  "screens_missed": 0,
   "by_site": {
    "A": {
     "request_info": 18,
     "ready": 12
    },
    "B": {
-    "request_info": 14,
-    "ready": 15,
+    "request_info": 15,
+    "ready": 14,
     "pharmacist_review": 1
    },
    "C": {
@@ -55,8 +55,8 @@
   },
   "by_drug": {
    "infliximab": {
-    "request_info": 22,
-    "ready": 16,
+    "request_info": 23,
+    "ready": 15,
     "pharmacist_review": 1
    },
    "vedolizumab": {
@@ -79,8 +79,8 @@
     "ready": 9
    },
    "Tue": {
-    "request_info": 13,
-    "ready": 5
+    "request_info": 14,
+    "ready": 4
    },
    "Wed": {
     "request_info": 8,

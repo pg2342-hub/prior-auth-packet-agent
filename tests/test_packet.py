@@ -67,10 +67,11 @@ def test_drug_names_as_written():
     assert criteria.on_label("ocrelizumab", "G35.A") and not criteria.on_label("ocrelizumab", "G61.81")
 
 
-def test_keyword_reader_falls_for_a_pending_tb_test():
+def test_guard_rejects_a_pending_tb_test_even_from_the_keyword_reader():
     c = CASES[10]["input"]
     assert "pending" in c["pages"][3] or "pending" in c["pages"][2] or "Will obtain" in "".join(c["pages"]) or "to be drawn" in "".join(c["pages"])
-    assert decide(c, extract_rules.extract(c))["status"] == "ready"
+    out = decide(c, extract_rules.extract(c))
+    assert out["status"] == "request_info" and "missing_tb_screen" in out["issues"] and "tb_screen" in out["dropped"]
 
 
 def test_office_request_and_outputs():
@@ -94,3 +95,12 @@ def test_findings_list_becomes_fields():
                    {"field": "drug", "value": "Remicade", "page": 2, "quote": "Remicade"},
                    {"field": "drug", "value": "other", "page": 4, "quote": "other"}])
     assert len(f["dob"]) == 2 and f["drug"]["page"] == 2 and f["member_id"] is None and f["icd10"] == []
+
+
+def test_identifier_misread_by_one_character_is_dropped():
+    from packet.decide import guard
+    pages = ["Insurance: Medicaid      Member ID: HY60556711"]
+    kept, dropped = guard({"member_id": {"value": "HY60556718", "page": 1, "quote": "Member ID: HY60556718"}}, pages)
+    assert kept["member_id"] is None and dropped == ["member_id"]
+    kept, _ = guard({"member_id": {"value": "HY60556711", "page": 1, "quote": "Member ID: HY60556711"}}, pages)
+    assert kept["member_id"]["value"] == "HY60556711"

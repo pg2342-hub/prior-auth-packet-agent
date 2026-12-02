@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -152,7 +153,7 @@ def sample_section(samples):
         dx = "; ".join(f'{d["code"]} {d["description"]}'.strip() for d in f["diagnosis"])
         nppes = s["checks"].get("nppes", {})
         icd = s["checks"].get("icd10", {})
-        api = (f'<p class="apis"><b>NPPES</b> {e(nppes.get("npi", ""))}: {"found, " + e(f["npi_registry"]) if nppes.get("found") else "not found"}. '
+        api = (f'<p class="apis"><b>NPPES</b> {e(nppes.get("npi", ""))}: {"found, " + e(f["npi_registry"].rstrip(".")) if nppes.get("found") else "not found"}. '
                + " ".join(f'<b>ICD-10-CM</b> {e(c)}: {"valid, " + e(v["description"]) if v["exists"] else "not a billable code (category header)"}.' for c, v in icd.items())
                + '</p>')
         table = ('<table class="form">' + row("Patient", f["patient"], "patient_name") + row("Member ID", f["member_id"], "member_id")
@@ -265,6 +266,26 @@ document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
 </script>"""
 
 
+def _real_names():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from make_cases import PRESCRIBERS
+    return [p["name"].split(",")[0].split() for ps in PRESCRIBERS.values() for p in ps]
+
+
+def mask(text: str) -> str:
+    """The prescriber NPIs are real NPPES records so the registry check is real. The page shows only their
+    initials, so no real clinician's name appears on an invented referral or letter."""
+    for parts in _real_names():
+        first, last = parts[0], parts[-1]
+        text = re.sub(rf"\b{re.escape(first)}\s+{re.escape(last)}\b", f"{first[0]}. {last[0]}.", text, flags=re.I)
+        text = re.sub(rf"\b{re.escape(last)}\b", last[0] + ".", text, flags=re.I)
+    return text
+
+
+def masked_case(c: dict) -> dict:
+    return json.loads(mask(json.dumps(c)))
+
+
 def page_images(samples):
     """Small PNG of each sample's order page, from the same faxed PDF the agent read."""
     try:
@@ -277,9 +298,8 @@ def page_images(samples):
     (ROOT / "docs" / "img").mkdir(parents=True, exist_ok=True)
     by = {c["id"]: c["input"] for c in CASES}
     for cid in samples:
-        pdf = ROOT / "data" / "pdf" / f"{cid}.pdf"
-        if not pdf.exists():
-            render(by[cid], pdf)
+        pdf = ROOT / "data" / "pdf" / f"{cid}-masked.pdf"
+        render(masked_case(by[cid]), pdf)
         doc = pymupdf.open(pdf)
         pix = doc[1].get_pixmap(dpi=60, clip=pymupdf.Rect(0, 0, doc[1].rect.width, doc[1].rect.height * 0.45))
         pix.save(ROOT / "docs" / "img" / f"{cid}-p2.png")
@@ -309,8 +329,8 @@ def main():
 <p class="point">Every day a referral sits in intake is a day the patient waits for treatment. Most delays are not denials; they are packets that go out missing a TB result, a weight, or the therapies already tried, or that carry an ICD-10 code that stopped being billable. <b>Submitting a packet that is not ready is the expensive mistake</b>, and so is missing a required safety screen, so the gate blocks go-live on a single one.</p>
 <h2 id="how">How it works</h2>
 <ol class="steps note"><li><b>Read.</b> Claude reads the fax page images (no text layer) and fills every packet field with the page number and the exact words it read. A planned or pending test does not count as a result.</li>
-<li><b>Guard.</b> A field survives only if its quote is really on the page it cites.</li>
-<li><b>Check.</b> The NPI goes to the NPPES registry (does it exist, is it this clinician), each ICD-10 code to NLM's ICD-10-CM table (complete and current), and the drug to RxNorm. Each drug's required items come from its FDA label, and a weekly job re-reads the labels on openFDA to confirm those sentences are still there.</li>
+<li><b>Guard.</b> A field survives only if its quote is really on the page it cites. IDs, the NPI, dates of birth and codes must match the page exactly, and a test result whose quote says pending or ordered does not count.</li>
+<li><b>Check.</b> The NPI goes to the NPPES registry (does it exist, is it this clinician), each ICD-10 code to NLM's ICD-10-CM table (complete and current), and the drug to RxNorm. Each drug's checklist and labeled uses are written as rules from its FDA label, and a weekly job re-reads the labels on openFDA to confirm those sentences are still there.</li>
 <li><b>Decide.</b> Rules, not the model, set the status: ready to submit, a request to the office listing what is missing, or pharmacist review when the diagnosis is not a labeled use. Ready packets get the PA form, a draft letter of medical necessity, and a FHIR prior-auth request.</li></ol>
 {sample_section(samples)}
 {week_section(ws)}
@@ -318,7 +338,7 @@ def main():
 </div>
 <aside class="side" aria-label="About this build">
 <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#how">How it works</a>{'<a href="#packet">One packet</a>' if samples else ""}{'<a href="#week">An intake week</a>' if ws else ""}<a href="#detail">Every referral</a></nav>
-<div><h3>Data</h3><p>Referrals are synthetic: patients, clinics, member IDs and clinical details are invented, and the faxes are rendered and degraded by the build. Prescriber NPIs and names are real public NPPES records, used so the registry check runs live; those clinicians have nothing to do with these referrals. Registry, code and label answers come live from NPPES, NLM ICD-10-CM, RxNorm and openFDA. Problem rates in the week are illustrative, not measured. Scoring uses golive-gate.</p></div>
+<div><h3>Data</h3><p>Referrals are synthetic: patients, clinics, member IDs and clinical details are invented, and the faxes are rendered and degraded by the build. Prescriber NPIs are real public NPPES records, used so the registry check runs live; this page shows those prescribers by initials only, and they have nothing to do with these referrals. Registry, code and label answers come live from NPPES, NLM ICD-10-CM, RxNorm and openFDA. Problem rates in the week are illustrative, not measured. Scoring uses golive-gate.</p></div>
 <div><h3>Run it yourself</h3><p>Python 3.12. The baseline and the recorded runs need no key; live reads need ANTHROPIC_API_KEY.</p><pre>pip install -r requirements.txt
 python -m pytest -q tests
 golive run golive.yml --agent agent:rules
@@ -327,7 +347,7 @@ python scripts/record_claude.py</pre></div>
 </aside></div></main>{SCRIPT}</body></html>'''
     (ROOT / "docs").mkdir(exist_ok=True)
     out = ROOT / "docs" / "index.html"
-    out.write_text(page, encoding="utf-8")
+    out.write_text(mask(page), encoding="utf-8")
     (ROOT / "docs" / ".nojekyll").write_text("")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "demo_chrome.py"), str(out), "--repo", REPO], check=True)
     print("wrote", out)
