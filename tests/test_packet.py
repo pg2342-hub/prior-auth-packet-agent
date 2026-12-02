@@ -85,3 +85,12 @@ def test_office_request_and_outputs():
     claim = b["entry"][0]["resource"]
     assert claim["use"] == "preauthorization" and claim["diagnosis"][0]["diagnosisCodeableConcept"]["coding"][0]["code"]
     assert b["entry"][2]["resource"]["identifier"][0]["system"] == "http://hl7.org/fhir/sid/us-npi"
+
+
+def test_findings_list_becomes_fields():
+    from packet.extract_claude import to_fields
+    f = to_fields([{"field": "dob", "value": "01/02/1960", "page": 1, "quote": "DOB 01/02/1960"},
+                   {"field": "dob", "value": "01/02/1960", "page": 3, "quote": "01/02/1960"},
+                   {"field": "drug", "value": "Remicade", "page": 2, "quote": "Remicade"},
+                   {"field": "drug", "value": "other", "page": 4, "quote": "other"}])
+    assert len(f["dob"]) == 2 and f["drug"]["page"] == 2 and f["member_id"] is None and f["icd10"] == []
