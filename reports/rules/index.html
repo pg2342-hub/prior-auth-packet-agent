@@ -20,17 +20,17 @@ li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padd
 font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
 </style></head><body><main>
 <h1>Referral-to-PA packet go-live gate <span class="decision">NO-GO</span></h1>
-<p class="muted">Agent <code>agent:rules</code>, 30 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 0.6 ms per case.</p>
+<p class="muted">Agent <code>agent:rules</code>, 30 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 0.7 ms per case.</p>
 <ul><li>all 3 runs: all referrals passed 26 of 30, needs 28 (no-go)</li></ul>
 <h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
 <th>Critical failures</th></tr><tr><td>1</td><td>26 of 30</td><td>0</td></tr><tr><td>2</td><td>26 of 30</td><td>0</td></tr><tr><td>3</td><td>26 of 30</td><td>0</td></tr></table></div>
 <h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
 <th>Result</th></tr><tr><td>all referrals</td><td>1</td><td>26 of 30</td><td>28</td><td>broke (no-go)</td></tr><tr><td>all referrals</td><td>2</td><td>26 of 30</td><td>28</td><td>broke (no-go)</td></tr><tr><td>all referrals</td><td>3</td><td>26 of 30</td><td>28</td><td>broke (no-go)</td></tr></table></div>
-<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>R01</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 2 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>R01</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 3 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
@@ -68,39 +68,39 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R04</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R04</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R05</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R05</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R06</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R06</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
@@ -134,15 +134,15 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R09</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R09</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
@@ -150,11 +150,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='na'><code>no_false_ready</code> NA (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;ready&quot;,
  &quot;issues&quot;: [],
  &quot;dropped&quot;: []
@@ -174,7 +174,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_tb_screen&quot;
@@ -191,7 +191,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>issues</code> FAIL: extra missing_prior_therapy</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>issues</code> FAIL: extra missing_prior_therapy</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_prior_therapy&quot;,
@@ -209,7 +209,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>R13</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>issues</code> FAIL: extra missing_prior_therapy</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>R13</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>issues</code> FAIL: extra missing_prior_therapy</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_prior_therapy&quot;,
@@ -218,7 +218,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>issues</code> FAIL: extra missing_prior_therapy</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>issues</code> FAIL: extra missing_prior_therapy</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_prior_therapy&quot;,
@@ -227,7 +227,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>issues</code> FAIL: extra missing_prior_therapy</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>issues</code> FAIL: extra missing_prior_therapy</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_prior_therapy&quot;,
@@ -236,7 +236,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R14</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R14</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_hbv_screen&quot;
@@ -244,7 +244,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;hbv_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_hbv_screen&quot;
@@ -260,7 +260,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;hbv_screen&quot;
  ]
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R15</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R15</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_hbv_screen&quot;
@@ -268,7 +268,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;hbv_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_hbv_screen&quot;
@@ -276,7 +276,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;hbv_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_hbv_screen&quot;
@@ -284,19 +284,19 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;hbv_screen&quot;
  ]
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R16</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R16</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_prior_therapy&quot;
@@ -308,7 +308,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_prior_therapy&quot;
@@ -320,7 +320,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R18</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R18</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_dx_support&quot;
@@ -328,7 +328,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;dx_support&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_dx_support&quot;
@@ -336,7 +336,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;dx_support&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_dx_support&quot;
@@ -344,31 +344,31 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;dx_support&quot;
  ]
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R19</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R19</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_weight&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_weight&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_weight&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R20</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R20</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;npi_not_found&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;npi_not_found&quot;
@@ -380,55 +380,55 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;npi_not_found&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R21</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R21</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;npi_name_mismatch&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;npi_name_mismatch&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;npi_name_mismatch&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R22</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R22</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;icd_invalid&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;icd_invalid&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;icd_invalid&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R23</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R23</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;icd_invalid&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;icd_invalid&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;icd_invalid&quot;
@@ -446,13 +446,13 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dx_not_on_label&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;pharmacist_review&quot;,
  &quot;issues&quot;: [
   &quot;dx_not_on_label&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R25</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R25</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;pharmacist_review&quot;,
  &quot;issues&quot;: [
   &quot;dx_not_on_label&quot;
@@ -464,7 +464,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dx_not_on_label&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;pharmacist_review&quot;,
  &quot;issues&quot;: [
   &quot;dx_not_on_label&quot;
@@ -488,25 +488,25 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dob_conflict&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R27</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R27</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_member_id&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_member_id&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_member_id&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R28</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R28</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_tb_screen&quot;,
@@ -515,7 +515,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_tb_screen&quot;,
@@ -524,7 +524,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='pass'><code>no_missed_screen</code> PASS (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_tb_screen&quot;,
@@ -533,28 +533,28 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;tb_screen&quot;
  ]
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R29</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R29</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;dob_conflict&quot;,
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;dob_conflict&quot;,
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;dob_conflict&quot;,
   &quot;missing_prior_therapy&quot;
  ],
  &quot;dropped&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R30</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>R30</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_dx_support&quot;,
@@ -563,7 +563,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;dx_support&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_dx_support&quot;,
@@ -572,7 +572,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;dropped&quot;: [
   &quot;dx_support&quot;
  ]
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_false_ready</code> PASS (critical)</li><li class='na'><code>no_missed_screen</code> NA (critical)</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>issues</code> PASS</li></ul><pre>{
  &quot;status&quot;: &quot;request_info&quot;,
  &quot;issues&quot;: [
   &quot;missing_dx_support&quot;,
