@@ -11,7 +11,7 @@
  "vedolizumab": {
   "brand": "ENTYVIO",
   "set_id": "6e94621c-1a95-4af9-98d1-52b9e6f1949c",
-  "effective_time": "20260429",
+  "effective_time": "20261222",
   "phrases": {
    "indications": true,
    "tb_screen": true
@@ -20,7 +20,7 @@
  "ocrelizumab": {
   "brand": "OCREVUS",
   "set_id": "9da42362-3bb5-4b83-b4bb-b59fd4e55f0d",
-  "effective_time": "20260514",
+  "effective_time": "20261113",
   "phrases": {
    "indications": true,
    "hbv_screen": true
